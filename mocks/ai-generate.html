@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaManager - AI投稿生成 (モック)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f8fafc; color: #0f172a; -webkit-font-smoothing: antialiased; }
+  .sidebar { position: fixed; left: 0; top: 0; z-index: 40; height: 100vh; width: 260px; display: flex; flex-direction: column; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-right: 1px solid #e2e8f0; }
+  .sidebar-logo { display: flex; align-items: center; gap: 12px; padding: 0 20px; height: 64px; border-bottom: 1px solid #e2e8f0; }
+  .logo-icon { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(168,85,247,0.3); color: white; }
+  .logo-text h1 { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .logo-text p { font-size: 10px; color: #64748b; }
+  .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #64748b; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; margin-bottom: 2px; }
+  .nav-item.active { background: #faf5ff; color: #7c3aed; position: relative; }
+  .nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 24px; border-radius: 0 4px 4px 0; background: linear-gradient(to bottom, #a78bfa, #60a5fa); }
+  .nav-item .icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .main { margin-left: 260px; padding: 0 32px 32px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .page-header h1 { font-size: 20px; font-weight: 700; color: #0f172a; }
+  .page-header p { font-size: 14px; color: #64748b; margin-top: 2px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .header-btn { padding: 10px; border-radius: 12px; border: none; background: none; color: #64748b; cursor: pointer; position: relative; }
+  .notif-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #a855f7; }
+  .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+
+  .content-layout { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; }
+
+  .card { border-radius: 16px; background: white; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); padding: 24px; }
+
+  .section-title { font-size: 16px; font-weight: 600; color: #0f172a; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section-title .title-icon { color: #a855f7; }
+
+  label { display: block; font-size: 12px; font-weight: 500; color: #94a3b8; margin-bottom: 6px; }
+  label .required { color: #f87171; }
+  input, select { width: 100%; padding: 10px 16px; border-radius: 12px; background: white; border: 1px solid #e2e8f0; font-size: 14px; color: #0f172a; outline: none; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .form-group { margin-bottom: 16px; }
+
+  .type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .type-btn {
+    padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 500;
+    border: 1px solid #e2e8f0; background: white; color: #94a3b8;
+    cursor: pointer; text-align: center; transition: all 0.2s;
+  }
+  .type-btn.active { color: #c084fc; border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.1); }
+
+  .tone-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tone-btn {
+    padding: 6px 12px; border-radius: 9999px; font-size: 12px;
+    border: 1px solid #e2e8f0; background: white; color: #64748b;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tone-btn.active { color: #c084fc; border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.1); }
+
+  .research-row { display: flex; gap: 12px; }
+  .research-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 12px; font-size: 12px; font-weight: 500;
+    border: 1px solid #e2e8f0; background: white; color: #94a3b8;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .research-btn.active { color: #c084fc; border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.1); }
+
+  .generate-btn {
+    width: 100%; padding: 14px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    color: white; font-size: 16px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(168,85,247,0.3);
+    transition: all 0.3s; margin-top: 8px;
+  }
+  .generate-btn:hover { box-shadow: 0 6px 20px rgba(168,85,247,0.4); transform: translateY(-1px); }
+
+  /* 右側: 結果プレビュー */
+  .glow-card {
+    position: relative; border-radius: 16px; overflow: hidden;
+  }
+  .glow-card::before {
+    content: ''; position: absolute; inset: -1px; border-radius: 16px;
+    background: linear-gradient(to right, #e9d5ff, #bfdbfe, #a5f3fc);
+    opacity: 0.6; z-index: 0;
+  }
+  .glow-card-inner {
+    position: relative; z-index: 1; border-radius: 16px;
+    background: white; padding: 24px;
+  }
+  .result-caption {
+    font-size: 14px; color: #475569; line-height: 1.8;
+    white-space: pre-wrap; margin-bottom: 12px;
+  }
+  .hashtag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .hashtag {
+    padding: 2px 8px; border-radius: 9999px; font-size: 11px;
+    background: #eff6ff; color: #3b82f6; border: 1px solid #bfdbfe;
+  }
+  .result-actions { display: flex; gap: 4px; }
+  .result-btn { padding: 6px; border-radius: 8px; border: none; background: none; color: #64748b; cursor: pointer; transition: all 0.2s; }
+  .result-btn:hover { color: #0f172a; background: #f1f5f9; }
+  .pattern-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #f8fafc; border: 1px solid #f1f5f9; margin-bottom: 16px; }
+  .pattern-tab {
+    flex: 1; padding: 8px; border-radius: 8px; text-align: center;
+    font-size: 11px; font-weight: 500; cursor: pointer;
+    border: 1px solid transparent; color: #64748b; transition: all 0.2s;
+  }
+  .pattern-tab.active { color: #c084fc; background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.3); }
+  .strength-row { margin-top: 12px; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94a3b8; }
+  .strength-value { color: #34d399; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- サイドバー -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i data-lucide="camera" style="width:20px;height:20px;"></i></div>
+    <div class="logo-text"><h1>InstaManager</h1><p>複数アカウント運用</p></div>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item" href="#"><i data-lucide="layout-dashboard" class="icon"></i> ダッシュボード</a>
+    <a class="nav-item" href="#"><i data-lucide="users" class="icon"></i> アカウント管理</a>
+    <a class="nav-item" href="#"><i data-lucide="library" class="icon"></i> メディアライブラリ</a>
+    <a class="nav-item" href="#"><i data-lucide="bar-chart-3" class="icon"></i> 分析ダッシュボード</a>
+    <a class="nav-item active" href="#"><i data-lucide="sparkles" class="icon"></i> AI投稿生成</a>
+    <a class="nav-item" href="#"><i data-lucide="calendar-clock" class="icon"></i> 予約投稿</a>
+    <a class="nav-item" href="#"><i data-lucide="history" class="icon"></i> 投稿履歴</a>
+    <a class="nav-item" href="#"><i data-lucide="user-cog" class="icon"></i> ペルソナ設定</a>
+    <a class="nav-item" href="#"><i data-lucide="book-open" class="icon"></i> ネタ帳</a>
+    <a class="nav-item" href="#"><i data-lucide="settings" class="icon"></i> 設定</a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="page-header">
+    <div>
+      <h1>AI投稿生成</h1>
+      <p>キャプション・リール台本・ハッシュタグをAIが自動生成</p>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn"><i data-lucide="search" style="width:20px;height:20px;"></i></button>
+      <button class="header-btn"><i data-lucide="bell" style="width:20px;height:20px;"></i><span class="notif-dot"></span></button>
+      <div class="user-avatar">A</div>
+    </div>
+  </header>
+
+  <div class="content-layout">
+    <!-- 左: 生成設定フォーム -->
+    <div class="card">
+      <h2 class="section-title"><i data-lucide="wand-2" class="title-icon" style="width:20px;height:20px;"></i> 生成設定</h2>
+      <div class="form-group">
+        <label>対象アカウント</label>
+        <select><option>@sample_beauty - Beauty Sample</option><option>@sample_cafe - Cafe Sample</option><option>@sample_fitness - Fitness Sample</option></select>
+      </div>
+      <div class="form-group">
+        <label>投稿タイプ</label>
+        <div class="type-grid">
+          <button class="type-btn active">リール</button>
+          <button class="type-btn">ストーリー</button>
+          <button class="type-btn">フィード</button>
+          <button class="type-btn">カルーセル</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>テーマ・トピック <span class="required">*</span></label>
+        <input type="text" value="朝のスキンケアルーティン" />
+      </div>
+      <div class="form-group">
+        <label>ターゲット</label>
+        <input type="text" value="20-30代女性、スキンケア初心者" />
+      </div>
+      <div class="form-group">
+        <label>トーン</label>
+        <div class="tone-row">
+          <button class="tone-btn active">親しみやすい</button>
+          <button class="tone-btn">プロフェッショナル</button>
+          <button class="tone-btn">教育的</button>
+          <button class="tone-btn">エモーショナル</button>
+          <button class="tone-btn">煽り</button>
+          <button class="tone-btn">ストーリーテリング</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>リサーチオプション</label>
+        <div class="research-row">
+          <button class="research-btn active"><i data-lucide="users" style="width:16px;height:16px;"></i> 競合リサーチ</button>
+          <button class="research-btn active"><i data-lucide="globe" style="width:16px;height:16px;"></i> Webトレンド</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>生成パターン数</label>
+        <select><option>1 パターン</option><option selected>3 パターン</option><option>5 パターン</option></select>
+      </div>
+      <button class="generate-btn"><i data-lucide="sparkles" style="width:20px;height:20px;"></i> 3パターン生成する</button>
+    </div>
+
+    <!-- 右: 結果プレビュー -->
+    <div>
+      <!-- パターンタブ -->
+      <div class="pattern-tabs">
+        <div class="pattern-tab active">パターンA<br><span style="font-size:10px;opacity:0.7;">教育型</span></div>
+        <div class="pattern-tab">パターンB<br><span style="font-size:10px;opacity:0.7;">共感型</span></div>
+        <div class="pattern-tab">パターンC<br><span style="font-size:10px;opacity:0.7;">逆張り型</span></div>
+      </div>
+
+      <div class="glow-card">
+        <div class="glow-card-inner">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div>
+              <span style="font-size:12px;font-weight:500;color:#a855f7;">パターンA</span>
+              <span style="font-size:10px;color:#64748b;margin-left:8px;">教育型フック</span>
+            </div>
+            <div class="result-actions">
+              <button class="result-btn"><i data-lucide="copy" style="width:14px;height:14px;"></i></button>
+              <button class="result-btn"><i data-lucide="save" style="width:14px;height:14px;"></i></button>
+              <button class="result-btn"><i data-lucide="refresh-cw" style="width:14px;height:14px;"></i></button>
+            </div>
+          </div>
+          <p class="result-caption">【知らないと損】朝のスキンケア、順番が間違ってるかも？
+
+「化粧水→乳液」の常識、実は逆効果のケースがあるんです。
+
+皮膚科医も推奨する正しい順番は…
+① クレンジング後のぬるま湯洗顔
+② ビタミンC美容液（必ず化粧水の前に！）
+③ 化粧水でしっかり水分補給
+④ 乳液で蓋をする
+
+💡 ポイントは「美容液を化粧水の前に使う」こと。
+浸透率が約2.3倍変わるというデータもあります。
+
+今日から試してみてね✨</p>
+          <div class="hashtag-row">
+            <span class="hashtag">#スキンケア</span>
+            <span class="hashtag">#朝ルーティン</span>
+            <span class="hashtag">#美肌ケア</span>
+            <span class="hashtag">#スキンケア初心者</span>
+            <span class="hashtag">#美容液</span>
+            <span class="hashtag">#化粧水</span>
+          </div>
+          <div class="strength-row">
+            <i data-lucide="trending-up" style="width:14px;height:14px;color:#34d399;"></i>
+            <span>予想強度:</span>
+            <span class="strength-value">高 (教育系は保存率が高い傾向)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

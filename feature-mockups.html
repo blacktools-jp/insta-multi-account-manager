@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaManager - 機能モックアップ＆詳細解説</title>
+  <meta name="description" content="InstaManagerの19機能の画面モックアップと詳細解説。各機能の画面構成・できること・運用上のポイントを一覧で確認できます。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23a855f7'/><stop offset='1' stop-color='%23ec4899'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><circle cx='16' cy='16' r='6' fill='none' stroke='white' stroke-width='2'/><circle cx='22' cy='10' r='1.4' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #64748b;
+      --primary: #7c3aed;
+      --primary-light: #f3e8ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); color: var(--text-main); height: 100vh; display: flex; overflow: hidden; padding: 16px 0 16px 16px; }
+    
+    /* Layout */
+    .sidebar { width: 280px; background: var(--surface); border-top-left-radius: 24px; border-bottom-left-radius: 24px; border-right: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0,0,0,0.02); z-index: 10; }
+    
+    .sidebar-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+    .sidebar-logo-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #d946ef, #a855f7); display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 12px rgba(168,85,247,0.3); }
+    .sidebar-logo-text { display: flex; flex-direction: column; }
+    .sidebar-logo-text strong { font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .sidebar-logo-text span { font-size: 11px; color: #64748b; font-weight: 500; }
+
+    .nav-list { flex: 1; overflow-y: auto; padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .nav-item { position: relative; padding: 12px 16px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; gap: 14px; color: #475569; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .nav-item:hover { background: #f8fafc; color: var(--text-main); }
+    
+    .nav-item.active { background: #fdfaff; color: #7c3aed; font-weight: 600; }
+    .nav-item.active::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; background: #8b5cf6; border-radius: 0 4px 4px 0; }
+    
+    .nav-item-badge { margin-left: auto; background: #f1f5f9; color: #475569; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; }
+    .nav-item.active .nav-item-badge { background: #f3e8ff; color: #7c3aed; }
+    
+    .main-content { flex: 1; display: flex; flex-direction: column; overflow-y: auto; background: var(--surface); border-top-right-radius: 24px; border-bottom-right-radius: 24px; margin-right: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.03); }
+    .header { height: 72px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 32px; font-weight: 600; font-size: 18px; }
+    .content-scroll { padding: 32px; max-width: 1000px; margin: 0 auto; width: 100%; }
+    
+    .panel { display: none; animation: fadeIn 0.3s; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Mockup Window */
+    .mockup-window { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); overflow: hidden; margin-bottom: 32px; }
+    .mockup-header { height: 40px; background: #f1f5f9; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+    .mac-dot { width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0; }
+    .mac-dot:nth-child(1) { background: #ff5f56; }
+    .mac-dot:nth-child(2) { background: #ffbd2e; }
+    .mac-dot:nth-child(3) { background: #27c93f; }
+    .mockup-body { padding: 24px; min-height: 400px; background: var(--bg); }
+    
+    /* Explanation */
+    .explanation { background: var(--surface); padding: 32px; border-radius: 12px; border: 1px solid var(--border); }
+    .explanation h2 { font-size: 24px; margin-bottom: 16px; color: var(--primary); }
+    .explanation p { font-size: 15px; line-height: 1.7; color: var(--text-sub); margin-bottom: 16px; }
+    .explanation ul { margin-left: 20px; color: var(--text-sub); font-size: 15px; line-height: 1.7; }
+    .explanation li { margin-bottom: 8px; }
+
+    /* --- Reusable UI Components for Mockups --- */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    
+    .kpi-card { background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border); }
+    .kpi-title { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; }
+    .kpi-value { font-size: 24px; font-weight: 700; color: var(--text-main); }
+    
+    .chart-box { height: 200px; background: white; border: 1px solid var(--border); border-radius: 8px; margin-top: 16px; display: flex; align-items: center; justify-content: center; color: var(--border); flex-direction: column; gap: 8px; }
+    
+    .table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .table th { background: #f8fafc; font-weight: 600; color: var(--text-sub); }
+    
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: none; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: var(--text-main); }
+    
+    .badge { padding: 4px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; }
+    .badge-green { background: #dcfce7; color: #16a34a; }
+    .badge-red { background: #fee2e2; color: #dc2626; }
+    .badge-gray { background: #f1f5f9; color: #64748b; }
+    
+    /* DM Chat Layout */
+    .chat-layout { display: flex; height: 400px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: white; }
+    .chat-sidebar { width: 200px; border-right: 1px solid var(--border); overflow-y: auto; }
+    .chat-contact { padding: 12px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: center; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; background: #e2e8f0; }
+    .chat-main { flex: 1; display: flex; flex-direction: column; }
+    .chat-messages { flex: 1; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+    .bubble { max-width: 70%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+    .bubble.left { background: white; border: 1px solid var(--border); align-self: flex-start; }
+    .bubble.right { background: var(--primary); color: white; align-self: flex-end; }
+    .chat-input { padding: 12px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+    .input-field { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; }
+
+    /* Media Grid */
+    .media-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .media-item { aspect-ratio: 1; background: #e2e8f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-sub); }
+
+    /* Phone Preview Layout */
+    .preview-layout { display: flex; gap: 24px; }
+    .preview-form { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+    .textarea { padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; min-height: 100px; resize: vertical; }
+    .phone-mock { width: 260px; height: 500px; border: 12px solid #1e293b; border-radius: 32px; background: white; overflow: hidden; position: relative; }
+    .phone-notch { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 24px; background: #1e293b; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+
+    /* Search */
+    .nav-search {
+      padding: 12px 16px 4px;
+      position: sticky; top: 0;
+      background: var(--surface);
+      z-index: 1;
+    }
+    .nav-search input {
+      width: 100%; padding: 8px 12px 8px 32px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      background: #f8fafc url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='8'/><path d='m21 21-4.3-4.3'/></svg>") no-repeat 10px center;
+      transition: border-color 0.2s;
+    }
+    .nav-search input:focus { border-color: var(--primary); background-color: white; }
+    .nav-item.is-hidden { display: none !important; }
+
+    /* Header back link */
+    .header { justify-content: space-between; }
+    .header-back {
+      font-size: 13px; font-weight: 500;
+      color: var(--text-sub); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px;
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .header-back:hover { color: var(--primary); border-color: #d8b4fe; background: #faf5ff; }
+
+    /* Chart visibility fix */
+    .chart-box { color: #cbd5e1; }
+
+    /* Focus ring */
+    .nav-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        height: auto; overflow: auto;
+        flex-direction: column;
+        padding: 8px;
+        gap: 8px;
+      }
+      .sidebar {
+        width: 100%; max-height: none;
+        border-radius: 16px;
+        border-right: none; border-bottom: 1px solid var(--border);
+      }
+      .sidebar-header { padding: 16px; }
+      .sidebar-logo-icon { width: 36px; height: 36px; }
+      .nav-search { padding: 8px 12px 4px; }
+      .nav-list {
+        flex-direction: row; flex-wrap: nowrap;
+        overflow-x: auto; overflow-y: hidden;
+        padding: 8px 12px 12px;
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-item {
+        flex-shrink: 0;
+        padding: 8px 14px;
+        font-size: 13px;
+        white-space: nowrap;
+        border-radius: 9999px;
+        background: #f8fafc;
+      }
+      .nav-item.active::before { display: none; }
+      .nav-item.active { background: var(--primary); color: white; }
+      .nav-item.active .nav-item-badge { background: rgba(255,255,255,0.25); color: white; }
+      .main-content { margin-right: 0; border-radius: 16px; }
+      .header { height: auto; padding: 16px; font-size: 16px; flex-wrap: wrap; gap: 8px; }
+      .content-scroll { padding: 16px; }
+      .preview-layout { flex-direction: column; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .media-grid { grid-template-columns: repeat(3, 1fr); }
+      .chat-layout { flex-direction: column; height: auto; }
+      .chat-sidebar { width: 100%; max-height: 140px; display: flex; overflow-x: auto; }
+      .chat-contact { flex-shrink: 0; border-bottom: none; border-right: 1px solid var(--border); }
+      .phone-mock { width: 220px; height: 420px; }
+      .explanation { padding: 20px; }
+      .explanation h2 { font-size: 20px; }
+      .mockup-body { padding: 16px; min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon">
+        <i data-lucide="camera" style="width:24px;height:24px;"></i>
+      </div>
+      <div class="sidebar-logo-text">
+        <strong>InstaManager</strong>
+        <span>複数アカウント運用</span>
+      </div>
+    </div>
+    <div class="nav-search">
+      <input type="search" id="nav-search-input" placeholder="機能名で検索…" aria-label="機能を検索">
+    </div>
+    <div class="nav-list" id="nav-list" role="tablist" aria-label="機能ナビゲーション">
+      <!-- Generated via JS -->
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="header">
+      <span id="top-header">機能モックアップ</span>
+      <a class="header-back" href="index.html">
+        <i data-lucide="arrow-left" style="width:14px;height:14px;" aria-hidden="true"></i>
+        LPに戻る
+      </a>
+    </div>
+    <div class="content-scroll" id="content-container">
+      <!-- Generated via JS -->
+    </div>
+  </main>
+
+  <script>
+    const features = [
+      {
+        id: 'dashboard',
+        icon: 'layout-dashboard',
+        title: 'ダッシュボード',
+        desc: '全体のアクティビティ、最近の投稿履歴、システムアラートを一目で把握できるメイン画面です。',
+        details: [
+          '全接続アカウントの総フォロワー数、前日比をサマリー表示',
+          '直近のエンゲージメント傾向を折れ線グラフで可視化',
+          'システムエラーやAPIの期限切れ警告などを通知エリアに集約',
+          '日々の「健康状態」をチェックするためのスタート地点'
+        ],
+        mockHtml: `
+          <div class="grid-4">
+            <div class="kpi-card"><div class="kpi-title">総フォロワー数</div><div class="kpi-value">124,592</div></div>
+            <div class="kpi-card"><div class="kpi-title">月間リーチ数</div><div class="kpi-value">845K</div></div>
+            <div class="kpi-card"><div class="kpi-title">平均エンゲージメント</div><div class="kpi-value">4.2%</div></div>
+            <div class="kpi-card"><div class="kpi-title">今月のAIコスト</div><div class="kpi-value">$12.50</div></div>
+          </div>
+          <div class="chart-box">
+            <i data-lucide="line-chart" style="width:48px;height:48px;opacity:0.5;"></i>
+            <span>エンゲージメント推移グラフ（過去30日）</span>
+          </div>
+        `
+      },
+      {
+        id: 'accounts',
+        icon: 'users',
+        title: 'アカウント管理',
+        badge: '12',
+        desc: '接続中のInstagramアカウント一覧。フォロワー数、エラー状態の確認、認証を一括管理します。',
+        details: [
+          '複数のアカウントをグリッド形式で一覧表示',
+          'Metaのアクセストークン有効期限が近づいた際の警告表示',
+          'ワンクリックでMetaの再認証フローへ遷移',
+          'アカウントの「稼働中」「停止中」などのステータスを一括変更可能'
+        ],
+        mockHtml: `
+          <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+            <button class="btn btn-primary"><i data-lucide="plus" style="width:14px;height:14px;"></i> 新規アカウント接続</button>
+          </div>
+          <table class="table">
+            <tr><th>アカウント名</th><th>フォロワー</th><th>ステータス</th><th>操作</th></tr>
+            <tr>
+              <td>@cafe_tokyo_official</td><td>12,400</td><td><span class="badge badge-green">接続済み</span></td>
+              <td><button class="btn btn-outline">設定</button></td>
+            </tr>
+            <tr>
+              <td>@fashion_style_jp</td><td>45,120</td><td><span class="badge badge-red">トークン期限切れ</span></td>
+              <td><button class="btn btn-primary">再認証</button></td>
+            </tr>
+            <tr>
+              <td>@interior_design_hub</td><td>8,930</td><td><span class="badge badge-green">接続済み</span></td>
+              <td><button class="btn btn-outline">設定</button></td>
+            </tr>
+          </table>
+        `
+      },
+      {
+        id: 'dm',
+        icon: 'message-circle',
+        title: 'DM 会話',
+        desc: 'Instagramダイレクトメッセージ（DM）の送受信や、特定キーワードに対する自動応答・AIリプライを管理します。',
+        details: [
+          '全アカウントに届いたDMを1つのチャットインターフェースで処理',
+          '「〇〇と送信して詳細をGET」などのキャンペーン用キーワード自動応答機能',
+          'AIによる自然な接客リプライの生成（有人対応への切り替えも可能）',
+          '未読管理、ラベル付け、対応完了フラグによるカスタマーサポート業務の効率化'
+        ],
+        mockHtml: `
+          <div class="chat-layout">
+            <div class="chat-sidebar">
+              <div class="chat-contact"><div class="avatar"></div><div style="font-size:13px;">@user_abc</div></div>
+              <div class="chat-contact" style="background:#f1f5f9;"><div class="avatar"></div><div style="font-size:13px;font-weight:700;">@customer_99</div></div>
+              <div class="chat-contact"><div class="avatar"></div><div style="font-size:13px;">@fan_account</div></div>
+            </div>
+            <div class="chat-main">
+              <div class="mockup-header" style="background:white;font-size:14px;font-weight:600;">@customer_99 との会話</div>
+              <div class="chat-messages">
+                <div class="bubble left">商品のサイズ展開を教えてください！</div>
+                <div class="bubble right">お問い合わせありがとうございます。S/M/Lの3サイズ展開となっております。<br><span style="font-size:10px;opacity:0.7;">✨ AI自動応答</span></div>
+                <div class="bubble left">ありがとうございます！Mサイズを購入します。</div>
+              </div>
+              <div class="chat-input">
+                <input type="text" class="input-field" placeholder="メッセージを入力...">
+                <button class="btn btn-primary"><i data-lucide="send" style="width:14px;height:14px;"></i></button>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'library',
+        icon: 'library',
+        title: 'メディアライブラリ',
+        desc: '画像や動画素材をアップロード・管理。フォルダ分けやタグ付けでアセットを整理できます。',
+        details: [
+          'ドラッグ＆ドロップでの一括アップロード対応',
+          '「春キャンペーン」「常緑コンテンツ」などフォルダやタグを用いた分類',
+          '画像のリサイズやクロップ機能（1:1, 4:5, 9:16比率）',
+          '過去に使用した素材の検索と再利用がスムーズに'
+        ],
+        mockHtml: `
+          <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+            <input type="text" class="input-field" placeholder="検索タグを入力..." style="width:250px;">
+            <button class="btn btn-primary"><i data-lucide="upload" style="width:14px;height:14px;"></i> アップロード</button>
+          </div>
+          <div class="media-grid">
+            <div class="media-item"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+            <div class="media-item"><i data-lucide="video" style="width:32px;height:32px;"></i></div>
+            <div class="media-item"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+            <div class="media-item"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+            <div class="media-item"><i data-lucide="video" style="width:32px;height:32px;"></i></div>
+            <div class="media-item"><i data-lucide="image" style="width:32px;height:32px;"></i></div>
+          </div>
+        `
+      },
+      {
+        id: 'story',
+        icon: 'play-circle',
+        title: 'ストーリー投稿',
+        desc: '24時間で消えるストーリーズ専用の作成・配信設定に特化した画面です。',
+        details: [
+          'スマホ画面比率（9:16）でのプレビュー機能',
+          'リンクステッカー（URL）の挿入位置のシミュレーション',
+          '複数枚の一括予約（1日の中で時間差で連続投稿するシナリオなど）',
+          '過去にバズったフィード投稿をストーリーへ再シェアする機能'
+        ],
+        mockHtml: `
+          <div class="preview-layout">
+            <div class="preview-form">
+              <div class="form-group">
+                <label class="form-label">メディア選択 (9:16推奨)</label>
+                <button class="btn btn-outline" style="justify-content:center;height:100px;"><i data-lucide="plus"></i></button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">リンクステッカー URL</label>
+                <input type="text" class="input-field" placeholder="https://example.com/item">
+              </div>
+              <button class="btn btn-primary" style="justify-content:center;">キューに追加</button>
+            </div>
+            <div style="display:flex; justify-content:center; flex:1;">
+              <div class="phone-mock">
+                <div class="phone-notch"></div>
+                <div style="height:100%; background:#f1f5f9; display:flex; align-items:center; justify-content:center; color:#94a3b8; flex-direction:column; gap:8px;">
+                  <i data-lucide="image" style="width:48px;height:48px;"></i>
+                  <span>ストーリープレビュー</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'feed',
+        icon: 'image-plus',
+        title: 'フィード投稿',
+        desc: '通常のフィード（写真・カルーセル・リール）投稿を作成・プレビューします。',
+        details: [
+          '最大10枚の画像を使用したカルーセル投稿の作成',
+          'キャプションの改行や絵文字の正確なプレビュー（スマホアプリと同じ見え方）',
+          'ハッシュタググループの保存とワンクリック呼び出し',
+          'ファーストコメントへのハッシュタグ隔離機能'
+        ],
+        mockHtml: `
+          <div class="preview-layout">
+            <div class="preview-form">
+              <div class="form-group">
+                <label class="form-label">メディア (カルーセル対応)</label>
+                <div style="display:flex;gap:8px;">
+                  <div style="width:60px;height:60px;background:#e2e8f0;border-radius:4px;"></div>
+                  <div style="width:60px;height:60px;background:#e2e8f0;border-radius:4px;"></div>
+                  <button class="btn btn-outline" style="width:60px;height:60px;padding:0;justify-content:center;"><i data-lucide="plus"></i></button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">キャプション</label>
+                <textarea class="textarea" placeholder="AI生成テキストをここに反映できます..."></textarea>
+              </div>
+              <button class="btn btn-primary" style="justify-content:center;">スケジュールを組む</button>
+            </div>
+            <div style="display:flex; justify-content:center; flex:1;">
+              <div class="phone-mock" style="height:400px; border-radius:16px; border-width:4px;">
+                <div style="padding:12px; border-bottom:1px solid #e2e8f0; font-weight:600; font-size:12px; display:flex; gap:8px; align-items:center;">
+                  <div style="width:24px;height:24px;border-radius:50%;background:#cbd5e1;"></div> @brand_account
+                </div>
+                <div style="aspect-ratio:1; background:#f1f5f9;"></div>
+                <div style="padding:12px; font-size:12px;">
+                  <b>@brand_account</b> 素敵なカフェタイムを...
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'analytics',
+        icon: 'bar-chart-2',
+        title: '分析ダッシュボード',
+        desc: 'フォロワー推移、リーチ、エンゲージメント（ER）をグラフやヒートマップで可視化します。',
+        details: [
+          'アカウント全体の成長率（日次/週次/月次）のトラッキング',
+          '投稿ごとの「保存数」「シェア数」など詳細な指標の確認',
+          'フォロワーのアクティブ時間帯を可視化するヒートマップ',
+          'どの投稿形式（リール vs カルーセル）が最も反応が良いかのA/B比較'
+        ],
+        mockHtml: `
+          <div class="grid-3" style="margin-bottom:16px;">
+            <div class="kpi-card"><div class="kpi-title">インプレッション</div><div class="kpi-value">45,210 <span style="font-size:12px;color:#16a34a;">↑12%</span></div></div>
+            <div class="kpi-card"><div class="kpi-title">プロフィールアクセス</div><div class="kpi-value">1,840 <span style="font-size:12px;color:#16a34a;">↑5%</span></div></div>
+            <div class="kpi-card"><div class="kpi-title">ウェブサイトクリック</div><div class="kpi-value">342 <span style="font-size:12px;color:#dc2626;">↓2%</span></div></div>
+          </div>
+          <div class="grid-2">
+            <div class="chart-box">
+              <i data-lucide="bar-chart" style="width:32px;height:32px;opacity:0.5;"></i>
+              <span style="font-size:13px;">投稿フォーマット別リーチ</span>
+            </div>
+            <div class="chart-box">
+              <i data-lucide="activity" style="width:32px;height:32px;opacity:0.5;"></i>
+              <span style="font-size:13px;">アクティブ時間ヒートマップ</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'benchmark',
+        icon: 'target',
+        title: '競合ベンチマーク',
+        desc: '指定した競合アカウントのフォロワー推移やERを追跡し、自社の立ち位置を客観的に比較・分析します。',
+        details: [
+          'ライバルアカウントのURLを登録するだけで数値をトラッキング',
+          '自社と他社のエンゲージメント率（ER）の推移を重ねてグラフ化',
+          '競合がどのようなハッシュタグを使っているかの抽出',
+          '業界標準（ベンチマーク）に対する自社アカウントの偏差値スコア算出'
+        ],
+        mockHtml: `
+          <div style="display:flex; justify-content:flex-end; margin-bottom:16px;">
+            <button class="btn btn-outline"><i data-lucide="plus" style="width:14px;height:14px;"></i> 競合を追加</button>
+          </div>
+          <table class="table">
+            <tr><th>アカウント</th><th>フォロワー</th><th>推定ER</th><th>直近の投稿頻度</th></tr>
+            <tr style="background:#f8fafc;font-weight:600;">
+              <td>自社アカウント</td><td>12,400</td><td>4.2%</td><td>1.2回 / 日</td>
+            </tr>
+            <tr>
+              <td>@rival_company_A</td><td>45,000</td><td>2.1%</td><td>0.5回 / 日</td>
+            </tr>
+            <tr>
+              <td>@rival_company_B</td><td>8,200</td><td>5.8%</td><td>2.0回 / 日</td>
+            </tr>
+          </table>
+        `
+      },
+      {
+        id: 'correlation',
+        icon: 'git-merge',
+        title: '相関分析',
+        desc: '投稿時間やハッシュタグ、文字数などの変数とエンゲージメントとの相関関係を可視化し、バズる法則を導き出します。',
+        details: [
+          '「文字数が長いほど保存率が高いか？」などの仮説検証をグラフ化',
+          '特定のハッシュタグが含まれている投稿の平均パフォーマンス算出',
+          'AIがデータを解析し「火曜の20時にリールを投稿するとリーチが最大化します」などのインサイトを自動提案'
+        ],
+        mockHtml: `
+          <div class="chart-box" style="height:250px;">
+            <i data-lucide="scatter-chart" style="width:48px;height:48px;opacity:0.5;color:var(--primary);"></i>
+            <span style="font-size:14px;font-weight:600;color:var(--text-main);">投稿文字数 vs 保存数 の散布図</span>
+            <span style="font-size:12px;">文字数が多い（800文字以上）ほど保存率が顕著に上昇する相関が見られます。</span>
+          </div>
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="kpi-card"><div class="kpi-title">最も効果的なハッシュタグ</div><div class="kpi-value" style="font-size:16px;">#おうちカフェ (+45% リーチ)</div></div>
+            <div class="kpi-card"><div class="kpi-title">ベストな投稿時間帯</div><div class="kpi-value" style="font-size:16px;">木曜日 21:00〜22:00</div></div>
+          </div>
+        `
+      },
+      {
+        id: 'report',
+        icon: 'file-text',
+        title: '定期レポート',
+        desc: '週次や月次のパフォーマンスサマリーを自動生成。PDF形式でエクスポートし、報告業務を効率化します。',
+        details: [
+          '月初に先月分のレポートを自動作成し、管理者にメール通知',
+          'PDF出力機能により、クライアントや上司への提出資料が即座に完成',
+          'レポートに含める項目（フォロワー推移、トップ投稿、改善提案など）のカスタマイズ',
+          'ブランドロゴや会社名をレポートヘッダーに挿入するホワイトラベル機能'
+        ],
+        mockHtml: `
+          <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+            <h3 style="font-size:16px;">生成済みレポート</h3>
+            <button class="btn btn-primary"><i data-lucide="file-down" style="width:14px;height:14px;"></i> 今月のレポートを生成</button>
+          </div>
+          <table class="table">
+            <tr><th>レポート名</th><th>対象期間</th><th>生成日</th><th>アクション</th></tr>
+            <tr>
+              <td>2026年3月 パフォーマンス報告書</td><td>2026/03/01 - 2026/03/31</td><td>2026/04/01</td>
+              <td><button class="btn btn-outline">PDFダウンロード</button></td>
+            </tr>
+            <tr>
+              <td>2026年2月 パフォーマンス報告書</td><td>2026/02/01 - 2026/02/28</td><td>2026/03/01</td>
+              <td><button class="btn btn-outline">PDFダウンロード</button></td>
+            </tr>
+          </table>
+        `
+      },
+      {
+        id: 'ai-gen',
+        icon: 'sparkles',
+        title: 'AI投稿生成',
+        desc: 'テーマを入力するだけで、最適なキャプションやハッシュタグをマルチAIが自動生成します。',
+        details: [
+          'OpenAI (GPT-4o), Anthropic (Claude 3.5), Google (Gemini 1.5), DeepSeek など複数のモデルを選択可能',
+          '「新商品の告知」「豆知識」「共感喚起」など目的に合わせたトーン指定',
+          '1回の生成で3パターンの異なる切り口（アイディア）を提示',
+          '生成されたテキストをそのままフィード投稿やネタ帳へワンクリック保存'
+        ],
+        mockHtml: `
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">テーマ・キーワード</label>
+              <textarea class="textarea" placeholder="春の新作ドリンク「桜ラテ」の告知"></textarea>
+              <button class="btn btn-primary" style="justify-content:center;margin-top:8px;"><i data-lucide="sparkles" style="width:14px;height:14px;"></i> AIに生成させる</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="kpi-card" style="border-left:4px solid var(--primary);">
+                <div style="font-weight:600;font-size:13px;margin-bottom:8px;">パターンA：共感型</div>
+                <div style="font-size:13px;color:var(--text-sub);">「ようやく春の風が心地よい季節になりましたね🌸 当店でも大人気の『桜ラテ』が今年も登場です...」</div>
+                <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btn-outline" style="padding:4px 8px;">採用する</button></div>
+              </div>
+              <div class="kpi-card" style="border-left:4px solid #3b82f6;">
+                <div style="font-weight:600;font-size:13px;margin-bottom:8px;">パターンB：情報提示型</div>
+                <div style="font-size:13px;color:var(--text-sub);">「【期間限定】桜ラテ 発売開始！静岡県産の大島桜の葉を使用し、本格的な香りに仕上げました...」</div>
+                <div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="btn btn-outline" style="padding:4px 8px;">採用する</button></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'ai-cost',
+        icon: 'history',
+        title: 'AI利用履歴/コスト',
+        desc: '各AI APIのトークン消費量とコストを把握し、予算管理をサポートします。',
+        details: [
+          'チームメンバー全体のプロンプト実行履歴の確認',
+          '「どのモデル（GPT-4 vs Claude）にどれくらい費用がかかっているか」の円グラフ表示',
+          '月間の予算上限超過を防ぐための利用アラート機能',
+          '無駄なAPI呼び出しを特定し、プロンプトの最適化を図るためのログ分析'
+        ],
+        mockHtml: `
+          <div class="grid-2" style="margin-bottom:16px;">
+            <div class="kpi-card"><div class="kpi-title">今月の総消費コスト</div><div class="kpi-value">$24.80</div></div>
+            <div class="kpi-card"><div class="kpi-title">総生成回数</div><div class="kpi-value">342回</div></div>
+          </div>
+          <table class="table">
+            <tr><th>実行日時</th><th>モデル</th><th>トークン数</th><th>推定コスト</th></tr>
+            <tr><td>2026/04/29 14:02</td><td>GPT-4o</td><td>1,240</td><td>$0.012</td></tr>
+            <tr><td>2026/04/29 13:45</td><td>Claude-3.5-Sonnet</td><td>2,400</td><td>$0.007</td></tr>
+            <tr><td>2026/04/28 10:15</td><td>DeepSeek-V3</td><td>8,000</td><td>$0.002</td></tr>
+          </table>
+        `
+      },
+      {
+        id: 'ai-guide',
+        icon: 'help-circle',
+        title: 'AI生成ガイド',
+        desc: 'より良いプロンプトを書くためのテンプレートや、AI活用のベストプラクティス集です。',
+        details: [
+          '業界別（アパレル、飲食、B2Bなど）のプロンプトテンプレート集',
+          'ワンクリックで入力欄にコピーできる定型文スニペット',
+          '「ハッシュタグをより効果的に生成させるコツ」などのチュートリアル',
+          'システムが自動で付与する「隠しプロンプト（ペルソナ情報など）」の解説'
+        ],
+        mockHtml: `
+          <div class="grid-2">
+            <div class="kpi-card">
+              <h4 style="margin-bottom:8px;">飲食店向け：魅力的なメニュー紹介</h4>
+              <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">シズル感のある表現と、来店を促すCTAを含めた構成を作成します。</p>
+              <button class="btn btn-outline" style="width:100%;justify-content:center;">プロンプトをコピー</button>
+            </div>
+            <div class="kpi-card">
+              <h4 style="margin-bottom:8px;">美容室向け：ビフォーアフター解説</h4>
+              <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">施術のポイントと、お客様の悩みをどう解決したかを論理的に説明します。</p>
+              <button class="btn btn-outline" style="width:100%;justify-content:center;">プロンプトをコピー</button>
+            </div>
+            <div class="kpi-card">
+              <h4 style="margin-bottom:8px;">汎用：エンゲージメント特化クイズ</h4>
+              <p style="font-size:12px;color:var(--text-sub);margin-bottom:12px;">ユーザーにコメント欄で答えを書かせるためのクイズ形式の投稿を作成します。</p>
+              <button class="btn btn-outline" style="width:100%;justify-content:center;">プロンプトをコピー</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'schedule',
+        icon: 'calendar-clock',
+        title: '予約投稿',
+        badge: '12',
+        desc: '日時指定や「ゆらぎ投稿」機能を用いて、スケジュールされた投稿キューを管理します。',
+        details: [
+          'カレンダービューでの投稿スケジュールの俯瞰（ドラッグ＆ドロップで日付変更）',
+          '承認済みの「ネタ」を指定した曜日・時間帯に自動で振り分けるキューシステム',
+          'スパム判定を防ぐための「ゆらぎ投稿」（指定時刻から前後15分の間でランダムに投稿）',
+          '世界各国のタイムゾーンに対応したスケジュール設定'
+        ],
+        mockHtml: `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h3 style="font-size:16px;">2026年 5月</h3>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline"><</button><button class="btn btn-outline">></button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; text-align:center; font-size:12px; font-weight:600; color:var(--text-sub); margin-bottom:8px;">
+            <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px;">
+            <!-- Dummy Calendar Days -->
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right;">1</div>
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right;">2</div>
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right; background:#f0fdf4;"><span style="float:left;width:8px;height:8px;background:#16a34a;border-radius:50%;margin-top:4px;"></span>3</div>
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right;">4</div>
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right; background:#eff6ff;"><span style="float:left;width:8px;height:8px;background:#3b82f6;border-radius:50%;margin-top:4px;"></span>5</div>
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right;">6</div>
+            <div style="height:60px; border:1px solid var(--border); border-radius:4px; padding:4px; font-size:12px; text-align:right;">7</div>
+          </div>
+          <div style="margin-top:16px; font-size:13px;">
+            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+              <span>5月3日 19:00 (ゆらぎあり)</span> <span class="badge badge-gray">待機中</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:8px 0;">
+              <span>5月5日 12:00 (固定)</span> <span class="badge badge-gray">待機中</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'history',
+        icon: 'clock-4',
+        title: '投稿履歴',
+        desc: '過去の投稿結果（成功・失敗・エラー内容）の確認と、失敗した投稿の再実行を行います。',
+        details: [
+          'システムが実行した全投稿タスクのステータスログ（成功・失敗・処理中）',
+          'APIエラー（画像サイズオーバー、トークン切れなど）の具体的なエラーメッセージ表示',
+          '失敗した投稿のワンクリック再実行機能',
+          '「誰が」「いつ」予約・実行したかの監査ログ（Audit Trail）としての役割'
+        ],
+        mockHtml: `
+          <table class="table">
+            <tr><th>実行日時</th><th>アカウント</th><th>ステータス</th><th>詳細</th></tr>
+            <tr>
+              <td>2026/04/29 12:00</td><td>@cafe_tokyo</td><td><span class="badge badge-green">成功</span></td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>2026/04/28 19:00</td><td>@fashion_style</td><td><span class="badge badge-red">失敗</span></td>
+              <td>Error: User token has expired. <button class="btn btn-outline" style="padding:2px 6px;font-size:11px;margin-left:8px;">再試行</button></td>
+            </tr>
+            <tr>
+              <td>2026/04/27 21:15</td><td>@cafe_tokyo</td><td><span class="badge badge-green">成功</span></td>
+              <td>-</td>
+            </tr>
+          </table>
+        `
+      },
+      {
+        id: 'persona',
+        icon: 'user-cog',
+        title: 'ペルソナ設定',
+        desc: 'アカウントごとのブランドトーン、ターゲット層、口調を定義し、AI生成の質を向上させます。',
+        details: [
+          '「丁寧な敬語」「フレンドリーなタメ口」「専門的なトーン」などの文体定義',
+          '「20代〜30代の働く女性」「ガジェット好きの男性」などのターゲット設定',
+          '絶対に使ってはいけないNGワード（禁則事項）の登録',
+          'ここで設定した内容が、AI投稿生成時に常に「システムプロンプト」として裏側で付与されます'
+        ],
+        mockHtml: `
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label">ブランドのトーン＆マナー（口調）</label>
+            <select class="input-field" style="width:100%;"><option>フレンドリー・絵文字多め</option><option>丁寧・フォーマル</option><option>専門的・論理的</option></select>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label class="form-label">ターゲットオーディエンス</label>
+            <textarea class="textarea" style="min-height:60px;">20代後半〜30代前半の、週末のカフェ巡りが趣味の女性。</textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">NGワード（使用禁止語句）</label>
+            <input type="text" class="input-field" value="安い, 激安, コスパ">
+          </div>
+          <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+            <button class="btn btn-primary">保存する</button>
+          </div>
+        `
+      },
+      {
+        id: 'ideas',
+        icon: 'book-open',
+        title: 'ネタ帳',
+        desc: '日々の気づきや、将来投稿したいテーマ・アイデアをメモしておくストック領域です。',
+        details: [
+          'ふと思いついたキーワードや、他社のアカウントで見つけた参考URLをメモ',
+          '「アイデア」「執筆中」「承認待ち」「予約済み」などのステータス管理（カンバン方式）',
+          'ネタ帳の項目からワンクリックで「AI投稿生成」へ連携し、シームレスに原稿化',
+          'チームメンバー間でアイデアを共有・コメントし合うコラボレーション機能'
+        ],
+        mockHtml: `
+          <div style="display:flex; gap:16px; height:250px;">
+            <div style="flex:1; background:#f1f5f9; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+              <div style="font-size:13px; font-weight:600; color:var(--text-sub);">💡 アイデア</div>
+              <div class="kpi-card" style="padding:12px; font-size:13px;">夏の新作フラペチーノ比較</div>
+              <div class="kpi-card" style="padding:12px; font-size:13px;">雨の日限定クーポンの告知</div>
+            </div>
+            <div style="flex:1; background:#f1f5f9; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+              <div style="font-size:13px; font-weight:600; color:var(--text-sub);">✍️ 作成中</div>
+              <div class="kpi-card" style="padding:12px; font-size:13px;">母の日ギフト特集（画像作成中）</div>
+            </div>
+            <div style="flex:1; background:#f1f5f9; border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+              <div style="font-size:13px; font-weight:600; color:var(--text-sub);">✅ 承認待ち</div>
+              <div class="kpi-card" style="padding:12px; font-size:13px;">店長インタビュー第3弾</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'setup',
+        icon: 'settings-2',
+        title: 'セットアップ',
+        desc: '初回導入時の環境構築、Webhook設定、初期データ登録などのウィザードです。',
+        details: [
+          'システム導入直後に、必要な設定をステップ・バイ・ステップで案内するウィザード',
+          'Instagram Graph API とのWebhookエンドポイント接続テスト',
+          'データベースの初期化や、初期テナント・オーナーの作成設定',
+          'セルフホスト版を利用する開発者向けのデバッグ情報画面'
+        ],
+        mockHtml: `
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="kpi-card" style="display:flex; align-items:center; gap:16px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:#16a34a;color:white;display:flex;align-items:center;justify-content:center;"><i data-lucide="check" style="width:16px;"></i></div>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:14px;">ステップ1：データベース接続</div>
+                <div style="font-size:12px;color:var(--text-sub);">Supabaseとの接続は正常です。</div>
+              </div>
+            </div>
+            <div class="kpi-card" style="display:flex; align-items:center; gap:16px;">
+              <div style="width:32px;height:32px;border-radius:50%;background:#16a34a;color:white;display:flex;align-items:center;justify-content:center;"><i data-lucide="check" style="width:16px;"></i></div>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:14px;">ステップ2：管理者アカウント作成</div>
+                <div style="font-size:12px;color:var(--text-sub);">初期オーナーアカウントが作成されました。</div>
+              </div>
+            </div>
+            <div class="kpi-card" style="display:flex; align-items:center; gap:16px; border-color:var(--primary);">
+              <div style="width:32px;height:32px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;">3</div>
+              <div style="flex:1;">
+                <div style="font-weight:600;font-size:14px;">ステップ3：Meta Webhook 設定</div>
+                <div style="font-size:12px;color:var(--text-sub);">以下のURLをMeta Developerコンソールに登録してください。</div>
+                <input type="text" class="input-field" value="https://example.com/api/webhook" readonly style="margin-top:8px;width:100%;background:#f8fafc;">
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'settings',
+        icon: 'settings',
+        title: '設定',
+        desc: 'チームメンバーの招待・権限管理、AIキーの登録、システム全般の構成設定を行います。',
+        details: [
+          'テナントへのメンバー招待（メールアドレス・ワンタイムリンク発行）',
+          'ロールベースアクセス制御（RBAC: Owner / Admin / Member / Viewer）の設定',
+          'OpenAI / Anthropic / Google Gemini 等のAPIキーの暗号化保存',
+          'システムのタイムゾーン、UIのテーマカラー設定、通知設定のカスタマイズ'
+        ],
+        mockHtml: `
+          <div style="display:flex; gap:16px; border-bottom:1px solid var(--border); margin-bottom:24px;">
+            <div style="padding:8px 16px; border-bottom:2px solid var(--primary); font-weight:600; color:var(--primary);">メンバー管理</div>
+            <div style="padding:8px 16px; color:var(--text-sub);">AIモデル設定</div>
+            <div style="padding:8px 16px; color:var(--text-sub);">通知設定</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+            <h3 style="font-size:16px;">チームメンバー一覧</h3>
+            <button class="btn btn-primary"><i data-lucide="user-plus" style="width:14px;height:14px;"></i> メンバーを招待</button>
+          </div>
+          <table class="table">
+            <tr><th>ユーザー名</th><th>権限（ロール）</th><th>操作</th></tr>
+            <tr><td>admin@example.com (あなた)</td><td><span class="badge badge-green">Owner</span></td><td>-</td></tr>
+            <tr><td>staff@example.com</td><td><span class="badge badge-gray">Member</span></td><td><button class="btn btn-outline" style="padding:4px 8px;">権限変更</button></td></tr>
+            <tr><td>client@example.com</td><td><span class="badge badge-gray">Viewer</span></td><td><button class="btn btn-outline" style="padding:4px 8px;">権限変更</button></td></tr>
+          </table>
+        `
+      },
+      {
+        id: 'threads',
+        icon: 'at-sign',
+        title: 'Threads 投稿・連携',
+        desc: 'Threads へのテキスト・画像即時投稿、トークン資格情報管理、500文字自動切り詰め',
+        badge: 'NEW',
+        mockupHTML: `
+          <div style="background:white; padding:20px; border-radius:12px; border:1px solid #e2e8f0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h4 style="font-size:14px; font-weight:700; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                <i data-lucide="at-sign" style="width:18px;height:18px;color:#a855f7;"></i> Threads 即時投稿・アカウント連携
+              </h4>
+              <span class="badge badge-green">連携済み</span>
+            </div>
+            <div style="margin-bottom:16px;">
+              <label style="font-size:12px; font-weight:600; color:#64748b; display:block; margin-bottom:6px;">投稿対象アカウント</label>
+              <select style="width:100%; padding:8px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px;">
+                <option>公式カフェアカウント (@official_cafe_tokyo)</option>
+              </select>
+            </div>
+            <div style="margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                <span style="font-size:12px; font-weight:600; color:#64748b;">投稿本文（最大500文字）</span>
+                <span style="font-size:12px; font-family:monospace; color:#94a3b8;">118 / 500</span>
+              </div>
+              <textarea style="width:100%; height:90px; padding:10px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px;" readonly>✨ 今週の新メニュー「極上ほうじ茶ラテ」が本日よりスタート！
+京都の宇治ほうじ茶を贅沢に使用した香ばしいブレンドです。
+皆様のご来店を心よりお待ちしております☕️
+
+#カフェ #新メニュー #ほうじ茶ラテ</textarea>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label style="font-size:12px; color:#475569; display:flex; align-items:center; gap:6px;">
+                <input type="checkbox" checked disabled> 500文字自動切り詰め（推奨）
+              </label>
+              <button class="btn btn-primary"><i data-lucide="send" style="width:14px;height:14px;"></i> Threads に投稿</button>
+            </div>
+          </div>
+        `,
+        features: [
+          'Meta Threads API を通じたテキスト / 画像の即時投稿',
+          'Instagram の投稿とは独立した Threads 専用単体運用',
+          'AI生成された長文の 500 文字自動サマリー・切り詰め機能',
+          'アカウントごとの Threads User ID およびアクセストークン安全管理'
+        ],
+        points: [
+          'Instagram Graph API と同様にMetaシステムユーザー方式で認証。',
+          'Instagramフィード・ストーリーズに影響を与えることなくThreadsへダイレクト発信可能。'
+        ]
+      }
+    ];
+
+    const navList = document.getElementById('nav-list');
+    const contentContainer = document.getElementById('content-container');
+    const topHeader = document.getElementById('top-header');
+    const searchInput = document.getElementById('nav-search-input');
+
+    function getInitialId() {
+      const hash = (location.hash || '').replace(/^#/, '');
+      if (hash && features.some(f => f.id === hash)) return hash;
+      return features[0].id;
+    }
+    let activeId = getInitialId();
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[s]));
+    }
+
+    function renderNav() {
+      navList.innerHTML = features.map(f => `
+        <div class="nav-item ${f.id === activeId ? 'active' : ''}"
+             role="tab"
+             tabindex="0"
+             aria-selected="${f.id === activeId ? 'true' : 'false'}"
+             data-id="${f.id}"
+             data-title="${escapeHtml(f.title)}">
+          <i data-lucide="${f.icon}" style="width:18px;height:18px;" aria-hidden="true"></i>
+          <span>${escapeHtml(f.title)}</span>
+          ${f.badge ? `<span class="nav-item-badge">${escapeHtml(f.badge)}</span>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderContent() {
+      const activeFeature = features.find(f => f.id === activeId);
+      topHeader.textContent = 'モックアップ解説 - ' + activeFeature.title;
+      document.title = activeFeature.title + ' | InstaManager 機能モックアップ';
+
+      contentContainer.innerHTML = `
+        <div class="panel active">
+          <div class="mockup-window">
+            <div class="mockup-header">
+              <div class="mac-dot"></div><div class="mac-dot"></div><div class="mac-dot"></div>
+              <span style="font-size:12px;color:#94a3b8;margin-left:8px;">InstaManager &gt; ${escapeHtml(activeFeature.title)}</span>
+            </div>
+            <div class="mockup-body">
+              ${activeFeature.mockHtml}
+            </div>
+          </div>
+          <div class="explanation">
+            <h2>${escapeHtml(activeFeature.title)}</h2>
+            <p>${escapeHtml(activeFeature.desc)}</p>
+            <ul>
+              ${activeFeature.details.map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      renderContent();
+      applySearchFilter();
+      lucide.createIcons();
+    }
+
+    window.selectFeature = function(id, opts) {
+      if (!features.some(f => f.id === id)) return;
+      activeId = id;
+      const o = opts || {};
+      if (!o.skipHash) {
+        history.replaceState(null, '', '#' + id);
+      }
+      render();
+      // Scroll active nav-item into view (mobile horizontal scroll)
+      requestAnimationFrame(() => {
+        const el = navList.querySelector('.nav-item.active');
+        if (el && el.scrollIntoView) {
+          el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        }
+      });
+    };
+
+    // Click delegation
+    navList.addEventListener('click', e => {
+      const item = e.target.closest('.nav-item');
+      if (item && item.dataset.id) selectFeature(item.dataset.id);
+    });
+
+    // Keyboard navigation
+    navList.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const item = e.target.closest('.nav-item');
+        if (item && item.dataset.id) {
+          e.preventDefault();
+          selectFeature(item.dataset.id);
+        }
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const visible = features.filter(f => !isFiltered(f));
+        const idx = visible.findIndex(f => f.id === activeId);
+        if (idx === -1) return;
+        const dir = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+        const next = visible[(idx + dir + visible.length) % visible.length];
+        selectFeature(next.id);
+        const el = navList.querySelector('.nav-item.active');
+        if (el) el.focus();
+      }
+    });
+
+    // Search filter
+    function isFiltered(f) {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      if (!q) return false;
+      return !f.title.toLowerCase().includes(q) && !f.desc.toLowerCase().includes(q);
+    }
+    function applySearchFilter() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      navList.querySelectorAll('.nav-item').forEach(el => {
+        const id = el.dataset.id;
+        const f = features.find(x => x.id === id);
+        if (!f) return;
+        const hidden = q && !f.title.toLowerCase().includes(q) && !f.desc.toLowerCase().includes(q);
+        el.classList.toggle('is-hidden', !!hidden);
+      });
+    }
+    searchInput.addEventListener('input', applySearchFilter);
+
+    // Hash change (back/forward)
+    window.addEventListener('hashchange', () => {
+      const id = (location.hash || '').replace(/^#/, '');
+      if (id && features.some(f => f.id === id) && id !== activeId) {
+        selectFeature(id, { skipHash: true });
+      }
+    });
+
+    // Init
+    render();
+  </script>
+</body>
+</html>

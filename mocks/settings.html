@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaManager - アカウント管理 (モック)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f8fafc; color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sidebar {
+    position: fixed; left: 0; top: 0; z-index: 40; height: 100vh;
+    width: 260px; display: flex; flex-direction: column;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-right: 1px solid #e2e8f0;
+  }
+  .sidebar-logo {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 20px; height: 64px; border-bottom: 1px solid #e2e8f0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 15px rgba(168,85,247,0.3); color: white;
+  }
+  .logo-text h1 { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .logo-text p { font-size: 10px; color: #64748b; }
+  .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 12px;
+    color: #64748b; text-decoration: none;
+    font-size: 14px; font-weight: 500; transition: all 0.2s; margin-bottom: 2px;
+  }
+  .nav-item.active { background: #faf5ff; color: #7c3aed; position: relative; }
+  .nav-item.active::before {
+    content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 24px; border-radius: 0 4px 4px 0;
+    background: linear-gradient(to bottom, #a78bfa, #60a5fa);
+  }
+  .nav-item .icon { width: 20px; height: 20px; flex-shrink: 0; }
+  .nav-badge { margin-left: auto; padding: 2px 8px; font-size: 10px; font-weight: 600; border-radius: 9999px; background: #f1f5f9; color: #64748b; }
+  .nav-item.active .nav-badge { background: #f3e8ff; color: #7c3aed; }
+
+  .main { margin-left: 260px; padding: 0 32px 32px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .page-header h1 { font-size: 20px; font-weight: 700; color: #0f172a; }
+  .page-header p { font-size: 14px; color: #64748b; margin-top: 2px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .header-btn { padding: 10px; border-radius: 12px; border: none; background: none; color: #64748b; cursor: pointer; position: relative; }
+  .notif-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #a855f7; box-shadow: 0 0 8px rgba(168,85,247,0.6); }
+  .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+
+  /* ツールバー */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .search-box { flex: 1; min-width: 200px; position: relative; }
+  .search-box input {
+    width: 100%; padding: 10px 16px 10px 40px; border-radius: 12px;
+    background: white; border: 1px solid #e2e8f0;
+    font-size: 14px; color: #0f172a; outline: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .search-box .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+  .btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 12px;
+    font-size: 14px; font-weight: 500; cursor: pointer; border: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary { background: white; color: #475569; border: 1px solid #e2e8f0; }
+  .btn-primary { background: linear-gradient(135deg, #a855f7, #7c3aed); color: white; box-shadow: 0 4px 12px rgba(168,85,247,0.3); }
+
+  /* アカウントカード */
+  .accounts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .account-card {
+    padding: 20px; border-radius: 16px; background: white;
+    border: 1px solid #e2e8f0; transition: all 0.3s;
+  }
+  .account-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: #d8b4fe; }
+  .account-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+  .account-info { display: flex; align-items: center; gap: 12px; }
+  .account-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #f3e8ff, #fce7f3);
+    border: 1px solid #e9d5ff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px; color: #9333ea;
+  }
+  .account-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .account-handle { font-size: 12px; color: #64748b; }
+  .badge { padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 600; }
+  .badge-success { background: #d1fae5; color: #059669; }
+  .badge-danger { background: #fee2e2; color: #dc2626; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat-item { text-align: center; padding: 8px; border-radius: 8px; background: #f8fafc; }
+  .stat-value { font-size: 14px; font-weight: 700; color: #1e293b; }
+  .stat-label { font-size: 10px; color: #64748b; }
+
+  .schedule-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to right, #faf5ff, transparent);
+    border: 1px solid #f3e8ff; border-radius: 12px; padding: 12px; margin-bottom: 16px;
+  }
+  .schedule-left { display: flex; align-items: center; gap: 12px; }
+  .schedule-icon-box {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: white; border: 1px solid #f3e8ff;
+    display: flex; align-items: center; justify-content: center;
+    color: #a855f7; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  }
+  .schedule-label { font-size: 10px; font-weight: 700; color: #c084fc; }
+  .schedule-value { font-size: 12px; font-weight: 700; color: #334155; display: flex; align-items: center; gap: 6px; }
+  .schedule-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .schedule-dot.active { background: #34d399; }
+  .schedule-btn {
+    background: white; border: 1px solid #e2e8f0;
+    padding: 6px 12px; border-radius: 8px;
+    font-size: 10px; font-weight: 700; color: #64748b; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .schedule-btn:hover { background: #7c3aed; color: white; border-color: #7c3aed; }
+
+  .account-bottom { display: flex; align-items: center; justify-content: space-between; }
+  .category-tag {
+    font-size: 10px; font-weight: 500; color: #475569;
+    padding: 4px 8px; border-radius: 9999px;
+    background: #f1f5f9; border: 1px solid #e2e8f0;
+  }
+  .action-btns { display: flex; gap: 4px; }
+  .icon-btn {
+    padding: 6px; border-radius: 8px; border: none; background: none;
+    cursor: pointer; color: #94a3b8; transition: all 0.2s;
+  }
+  .icon-btn:hover { color: #0f172a; background: #f1f5f9; }
+  .icon-btn.delete:hover { color: #dc2626; background: #fef2f2; }
+</style>
+</head>
+<body>
+
+<!-- サイドバー (省略版) -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i data-lucide="camera" style="width:20px;height:20px;"></i></div>
+    <div class="logo-text"><h1>InstaManager</h1><p>複数アカウント運用</p></div>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item" href="#"><i data-lucide="layout-dashboard" class="icon"></i> ダッシュボード</a>
+    <a class="nav-item active" href="#"><i data-lucide="users" class="icon"></i> アカウント管理 <span class="nav-badge">12</span></a>
+    <a class="nav-item" href="#"><i data-lucide="library" class="icon"></i> メディアライブラリ</a>
+    <a class="nav-item" href="#"><i data-lucide="circle-dot" class="icon"></i> ストーリー投稿</a>
+    <a class="nav-item" href="#"><i data-lucide="image-plus" class="icon"></i> フィード投稿</a>
+    <a class="nav-item" href="#"><i data-lucide="bar-chart-3" class="icon"></i> 分析ダッシュボード</a>
+    <a class="nav-item" href="#"><i data-lucide="sparkles" class="icon"></i> AI投稿生成</a>
+    <a class="nav-item" href="#"><i data-lucide="calendar-clock" class="icon"></i> 予約投稿 <span class="nav-badge">12</span></a>
+    <a class="nav-item" href="#"><i data-lucide="history" class="icon"></i> 投稿履歴</a>
+    <a class="nav-item" href="#"><i data-lucide="user-cog" class="icon"></i> ペルソナ設定</a>
+    <a class="nav-item" href="#"><i data-lucide="book-open" class="icon"></i> ネタ帳</a>
+    <a class="nav-item" href="#"><i data-lucide="settings" class="icon"></i> 設定</a>
+  </nav>
+</aside>
+
+<!-- メインコンテンツ -->
+<div class="main">
+  <header class="page-header">
+    <div>
+      <h1>システム＆AI設定</h1>
+      <p>システム全体の設定およびAIプロバイダ、APIキーの管理</p>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn"><i data-lucide="search" style="width:20px;height:20px;"></i></button>
+      <button class="header-btn"><i data-lucide="bell" style="width:20px;height:20px;"></i><span class="notif-dot"></span></button>
+      <div class="user-avatar">A</div>
+    </div>
+  </header>
+
+  <!-- ツールバー -->
+  <div class="toolbar">
+    <button class="btn btn-primary" style="margin-left: auto;"><i data-lucide="save" style="width:16px;height:16px;"></i> 設定を保存</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+    <!-- 左カラム: AIプロバイダ設定 -->
+    <div style="background: white; border-radius: 16px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: #f3e8ff; display: flex; align-items: center; justify-content: center; color: #9333ea;">
+          <i data-lucide="brain-circuit" style="width:24px;height:24px;"></i>
+        </div>
+        <div>
+          <h2 style="font-size: 16px; font-weight: 700; color: #0f172a;">AIモデル・プロバイダ設定</h2>
+          <p style="font-size: 12px; color: #64748b; margin-top: 2px;">投稿生成に使用するAIエンジンを選択</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px;">デフォルトのAIプロバイダ</label>
+        <select style="width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; outline: none;">
+          <option>OpenAI (GPT-4o)</option>
+          <option selected>DeepSeek (DeepSeek-V3)</option>
+          <option>Anthropic (Claude 3.5 Sonnet)</option>
+          <option>Google (Gemini 2.5 Flash)</option>
+        </select>
+        <p style="font-size: 11px; color: #10b981; margin-top: 6px; font-weight: 500;"><i data-lucide="check-circle-2" style="width:12px;height:12px;display:inline-block;vertical-align:middle;"></i> DeepSeek-V3 推奨設定適用済み</p>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px;">
+          DeepSeek API Key <span style="color: #64748b; font-size: 11px; font-weight: 400;">(sk-...)</span>
+        </label>
+        <input type="password" value="sk-xxxxxxxxxxxxxxxxx" style="width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; outline: none; background: #f8fafc;" />
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px;">
+          OpenAI API Key <span style="color: #64748b; font-size: 11px; font-weight: 400;">(sk-proj-...)</span>
+        </label>
+        <input type="password" value="sk-proj-xxxxxxxxxxxxxxxxx" style="width: 100%; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 14px; outline: none; background: #f8fafc;" />
+      </div>
+    </div>
+
+    <!-- 右カラム: テナント・API設定 -->
+    <div style="background: white; border-radius: 16px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0;">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: #e0e7ff; display: flex; align-items: center; justify-content: center; color: #4338ca;">
+          <i data-lucide="lock" style="width:24px;height:24px;"></i>
+        </div>
+        <div>
+          <h2 style="font-size: 16px; font-weight: 700; color: #0f172a;">セキュリティ・暗号化</h2>
+          <p style="font-size: 12px; color: #64748b; margin-top: 2px;">テナント分離とトークン管理</p>
+        </div>
+      </div>
+
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 14px; font-weight: 600; color: #0f172a;">Meta API System User Token</h3>
+          <span class="badge badge-success">暗号化済み</span>
+        </div>
+        <p style="font-size: 12px; color: #64748b; margin-bottom: 16px; line-height: 1.5;">トークンはAES-256-GCMで暗号化され、テナント（グループ）ごとに分離してデータベースに安全に保存されています。</p>
+        <div style="display: flex; gap: 8px;">
+          <button style="padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: white; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer;">トークンを再検証</button>
+          <button style="padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: white; font-size: 12px; font-weight: 600; color: #334155; cursor: pointer;">グループを追加</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+          <div>
+            <span style="font-size: 14px; font-weight: 600; color: #334155; display: block;">2段階認証 (2FA) の強制</span>
+            <span style="font-size: 12px; color: #64748b;">すべての管理者およびメンバーに2FAを義務付けます</span>
+          </div>
+          <div style="width: 44px; height: 24px; background: #a855f7; border-radius: 9999px; position: relative;">
+            <div style="width: 20px; height: 20px; background: white; border-radius: 50%; position: absolute; top: 2px; right: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.2);"></div>
+          </div>
+        </label>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

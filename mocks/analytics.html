@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InstaManager - 分析ダッシュボード (モック)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background-color: #f8fafc; color: #0f172a; -webkit-font-smoothing: antialiased; }
+  .sidebar { position: fixed; left: 0; top: 0; z-index: 40; height: 100vh; width: 260px; display: flex; flex-direction: column; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); box-shadow: 0 1px 3px rgba(0,0,0,0.05); border-right: 1px solid #e2e8f0; }
+  .sidebar-logo { display: flex; align-items: center; gap: 12px; padding: 0 20px; height: 64px; border-bottom: 1px solid #e2e8f0; }
+  .logo-icon { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(168,85,247,0.3); color: white; }
+  .logo-text h1 { font-size: 14px; font-weight: 700; color: #0f172a; }
+  .logo-text p { font-size: 10px; color: #64748b; }
+  .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+  .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; color: #64748b; text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.2s; margin-bottom: 2px; }
+  .nav-item.active { background: #faf5ff; color: #7c3aed; position: relative; }
+  .nav-item.active::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 24px; border-radius: 0 4px 4px 0; background: linear-gradient(to bottom, #a78bfa, #60a5fa); }
+  .nav-item .icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .main { margin-left: 260px; padding: 0 32px 32px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+  .page-header h1 { font-size: 20px; font-weight: 700; color: #0f172a; }
+  .page-header p { font-size: 14px; color: #64748b; margin-top: 2px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  .header-btn { padding: 10px; border-radius: 12px; border: none; background: none; color: #64748b; cursor: pointer; position: relative; }
+  .notif-dot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: #a855f7; }
+  .user-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #a855f7, #ec4899); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 14px; }
+
+  .card { border-radius: 16px; background: white; border: 1px solid #e2e8f0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); padding: 24px; }
+
+  /* フィルターバー */
+  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .filter-left { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .filter-select {
+    padding: 8px 12px; border-radius: 12px; border: 1px solid #e2e8f0;
+    background: white; font-size: 12px; font-weight: 500; color: #475569; outline: none;
+  }
+  .collect-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, #7c3aed, #3b82f6);
+    color: white; font-size: 12px; font-weight: 500; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.25);
+  }
+
+  /* タブ */
+  .tab-row { display: flex; gap: 8px; margin-bottom: 24px; }
+  .tab-btn {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 16px; border-radius: 12px;
+    font-size: 14px; font-weight: 500;
+    border: 1px solid #e2e8f0; background: white; color: #475569;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .tab-btn.active { background: #7c3aed; color: white; border-color: #7c3aed; box-shadow: 0 2px 8px rgba(124,58,237,0.2); }
+
+  /* KPIカード */
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi-card { position: relative; border-radius: 16px; background: white; border: 1px solid #e2e8f0; padding: 24px; transition: all 0.3s; }
+  .kpi-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); border-color: #d8b4fe; }
+  .kpi-label { font-size: 11px; font-weight: 500; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+  .kpi-value { font-size: 30px; font-weight: 700; color: #0f172a; margin-top: 12px; }
+  .kpi-trend { display: flex; align-items: center; gap: 4px; font-size: 12px; margin-top: 4px; }
+  .kpi-trend.up { color: #34d399; }
+  .kpi-icon-box { padding: 12px; border-radius: 12px; background: #faf5ff; color: #9333ea; border: 1px solid #f3e8ff; }
+
+  /* チャートプレースホルダー */
+  .chart-title { font-size: 14px; font-weight: 600; color: #0f172a; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .chart-placeholder {
+    height: 220px; border-radius: 12px;
+    background: linear-gradient(135deg, #faf5ff 0%, #eff6ff 50%, #f0fdf4 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* SVGによるモックチャート描画 */
+  .chart-placeholder svg { width: 100%; height: 100%; }
+  .chart-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+
+  .heatmap-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    padding: 12px;
+  }
+  .heatmap-cell {
+    aspect-ratio: 1; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; color: white; font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i data-lucide="camera" style="width:20px;height:20px;"></i></div>
+    <div class="logo-text"><h1>InstaManager</h1><p>複数アカウント運用</p></div>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item" href="#"><i data-lucide="layout-dashboard" class="icon"></i> ダッシュボード</a>
+    <a class="nav-item" href="#"><i data-lucide="users" class="icon"></i> アカウント管理</a>
+    <a class="nav-item" href="#"><i data-lucide="library" class="icon"></i> メディアライブラリ</a>
+    <a class="nav-item active" href="#"><i data-lucide="bar-chart-3" class="icon"></i> 分析ダッシュボード</a>
+    <a class="nav-item" href="#"><i data-lucide="sparkles" class="icon"></i> AI投稿生成</a>
+    <a class="nav-item" href="#"><i data-lucide="calendar-clock" class="icon"></i> 予約投稿</a>
+    <a class="nav-item" href="#"><i data-lucide="history" class="icon"></i> 投稿履歴</a>
+    <a class="nav-item" href="#"><i data-lucide="user-cog" class="icon"></i> ペルソナ設定</a>
+    <a class="nav-item" href="#"><i data-lucide="settings" class="icon"></i> 設定</a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="page-header">
+    <div>
+      <h1>分析ダッシュボード</h1>
+      <p>Instagram インサイトの包括的な分析</p>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn"><i data-lucide="search" style="width:20px;height:20px;"></i></button>
+      <button class="header-btn"><i data-lucide="bell" style="width:20px;height:20px;"></i><span class="notif-dot"></span></button>
+      <div class="user-avatar">A</div>
+    </div>
+  </header>
+
+  <!-- フィルターバー -->
+  <div class="filter-bar">
+    <div class="filter-left">
+      <select class="filter-select"><option>全アカウント</option><option>@sample_beauty</option><option>@sample_cafe</option></select>
+      <input type="date" value="2026-03-15" class="filter-select" />
+      <span style="color:#94a3b8;">〜</span>
+      <input type="date" value="2026-04-15" class="filter-select" />
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select class="filter-select"><option>3日間</option><option selected>7日間</option><option>30日間</option></select>
+      <button class="collect-btn"><i data-lucide="refresh-cw" style="width:14px;height:14px;"></i> インサイト即時収集</button>
+    </div>
+  </div>
+
+  <!-- タブ -->
+  <div class="tab-row">
+    <button class="tab-btn active"><i data-lucide="bar-chart-3" style="width:16px;height:16px;"></i> 分析概要</button>
+    <button class="tab-btn"><i data-lucide="users" style="width:16px;height:16px;"></i> アカウント比較</button>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <p class="kpi-label">総フォロワー</p>
+          <p class="kpi-value">45,280</p>
+          <div class="kpi-trend up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i> +2.3% <span style="color:#64748b;margin-left:4px;">先月比</span></div>
+        </div>
+        <div class="kpi-icon-box"><i data-lucide="users" style="width:24px;height:24px;"></i></div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <p class="kpi-label">平均エンゲージメント率</p>
+          <p class="kpi-value">4.2%</p>
+          <div class="kpi-trend up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i> +0.8% <span style="color:#64748b;margin-left:4px;">先月比</span></div>
+        </div>
+        <div class="kpi-icon-box"><i data-lucide="trending-up" style="width:24px;height:24px;"></i></div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <p class="kpi-label">総リーチ</p>
+          <p class="kpi-value">128,450</p>
+          <div class="kpi-trend up"><i data-lucide="trending-up" style="width:12px;height:12px;"></i> +15.2% <span style="color:#64748b;margin-left:4px;">先月比</span></div>
+        </div>
+        <div class="kpi-icon-box"><i data-lucide="users" style="width:24px;height:24px;"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- フォロワー推移チャート -->
+  <div class="card" style="margin-bottom:24px;">
+    <div class="chart-title"><i data-lucide="users" style="width:16px;height:16px;color:#a855f7;"></i> フォロワー推移</div>
+    <div class="chart-placeholder">
+      <svg viewBox="0 0 800 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:rgba(168,85,247,0.3);stop-opacity:1" />
+            <stop offset="100%" style="stop-color:rgba(168,85,247,0);stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <path d="M0,180 Q100,170 200,150 T400,120 T600,80 T800,60" stroke="#a855f7" stroke-width="3" fill="none"/>
+        <path d="M0,180 Q100,170 200,150 T400,120 T600,80 T800,60 L800,200 L0,200 Z" fill="url(#grad1)"/>
+        <path d="M0,185 Q100,180 200,170 T400,155 T600,130 T800,110" stroke="#3b82f6" stroke-width="2" fill="none" stroke-dasharray="5,5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- リーチ・エンゲージメント -->
+  <div class="card" style="margin-bottom:24px;">
+    <div class="chart-title"><i data-lucide="eye" style="width:16px;height:16px;color:#3b82f6;"></i> リーチ・インプレッション推移</div>
+    <div class="chart-placeholder">
+      <svg viewBox="0 0 800 200" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:rgba(59,130,246,0.2);stop-opacity:1" />
+            <stop offset="100%" style="stop-color:rgba(59,130,246,0);stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- バー風チャート -->
+        <rect x="40" y="100" width="40" height="100" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="100" y="80" width="40" height="120" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="160" y="60" width="40" height="140" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="220" y="90" width="40" height="110" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="280" y="50" width="40" height="150" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="340" y="70" width="40" height="130" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="400" y="40" width="40" height="160" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="460" y="80" width="40" height="120" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="520" y="55" width="40" height="145" rx="4" fill="rgba(59,130,246,0.6)"/>
+        <rect x="580" y="30" width="40" height="170" rx="4" fill="rgba(168,85,247,0.6)"/>
+        <rect x="640" y="45" width="40" height="155" rx="4" fill="rgba(168,85,247,0.6)"/>
+        <rect x="700" y="25" width="40" height="175" rx="4" fill="rgba(168,85,247,0.6)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 2カラム: コンテンツタイプ別 + ヒートマップ -->
+  <div class="chart-2col">
+    <div class="card">
+      <div class="chart-title">コンテンツタイプ別分析</div>
+      <div class="chart-placeholder" style="height:180px;">
+        <svg viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#e2e8f0" stroke-width="24"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#a855f7" stroke-width="24" stroke-dasharray="180 320" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#3b82f6" stroke-width="24" stroke-dasharray="120 380" stroke-dashoffset="-180" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#10b981" stroke-width="24" stroke-dasharray="80 420" stroke-dashoffset="-300" transform="rotate(-90 100 100)"/>
+          <text x="100" y="95" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="700">347</text>
+          <text x="100" y="115" text-anchor="middle" fill="#64748b" font-size="10">総投稿数</text>
+        </svg>
+      </div>
+      <div style="display:flex;justify-content:center;gap:16px;margin-top:8px;">
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#a855f7;display:inline-block;"></span> リール 36%</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#3b82f6;display:inline-block;"></span> フィード 24%</span>
+        <span style="font-size:11px;display:flex;align-items:center;gap:4px;"><span style="width:8px;height:8px;border-radius:2px;background:#10b981;display:inline-block;"></span> ストーリー 40%</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chart-title">投稿時間帯パフォーマンス</div>
+      <div class="heatmap-grid">
+        <script>
+          // ヒートマップのダミーセルをインラインで生成
+          document.addEventListener('DOMContentLoaded', function() {
+            var grid = document.querySelector('.heatmap-grid');
+            var colors = ['#f0fdf4','#bbf7d0','#86efac','#4ade80','#22c55e','#16a34a','#15803d'];
+            for (var i = 0; i < 49; i++) { // 7x7
+              var cell = document.createElement('div');
+              cell.className = 'heatmap-cell';
+              var idx = Math.floor(Math.random() * colors.length);
+              cell.style.background = colors[idx];
+              grid.appendChild(cell);
+            }
+          });
+        </script>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;padding:0 12px;">
+        <span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span><span>日</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

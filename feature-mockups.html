@@ -361,42 +361,6 @@
         `
       },
       {
-        id: 'story',
-        icon: 'play-circle',
-        title: 'ストーリー投稿',
-        desc: '24時間で消えるストーリーズ専用の作成・配信設定に特化した画面です。',
-        details: [
-          'スマホ画面比率（9:16）でのプレビュー機能',
-          'リンクステッカー（URL）の挿入位置のシミュレーション',
-          '複数枚の一括予約（1日の中で時間差で連続投稿するシナリオなど）',
-          '過去にバズったフィード投稿をストーリーへ再シェアする機能'
-        ],
-        mockHtml: `
-          <div class="preview-layout">
-            <div class="preview-form">
-              <div class="form-group">
-                <label class="form-label">メディア選択 (9:16推奨)</label>
-                <button class="btn btn-outline" style="justify-content:center;height:100px;"><i data-lucide="plus"></i></button>
-              </div>
-              <div class="form-group">
-                <label class="form-label">リンクステッカー URL</label>
-                <input type="text" class="input-field" placeholder="https://example.com/item">
-              </div>
-              <button class="btn btn-primary" style="justify-content:center;">キューに追加</button>
-            </div>
-            <div style="display:flex; justify-content:center; flex:1;">
-              <div class="phone-mock">
-                <div class="phone-notch"></div>
-                <div style="height:100%; background:#f1f5f9; display:flex; align-items:center; justify-content:center; color:#94a3b8; flex-direction:column; gap:8px;">
-                  <i data-lucide="image" style="width:48px;height:48px;"></i>
-                  <span>ストーリープレビュー</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
         id: 'feed',
         icon: 'image-plus',
         title: 'フィード投稿',
@@ -878,7 +842,7 @@
         ],
         points: [
           'Instagram Graph API と同様にMetaシステムユーザー方式で認証。',
-          'Instagramフィード・ストーリーズに影響を与えることなくThreadsへダイレクト発信可能。'
+          'Instagramフィードに影響を与えることなくThreadsへダイレクト発信可能。'
         ]
       }
     ];

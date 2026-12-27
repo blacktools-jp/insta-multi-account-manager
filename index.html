@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InstaManager - Instagram複数アカウント一元管理ツール</title>
-<meta name="description" content="InstaManagerは、複数のInstagramアカウントをAIの力で一元管理するオープンソースSaaSツールです。AI投稿生成、予約投稿、分析ダッシュボード等を搭載。">
+<meta name="description" content="InstaManagerは、複数のInstagramアカウントの投稿ストック・予約・承認・履歴を一元管理するセルフホスト型ツールです。Rust単一バイナリ＋SQLiteで、外部サービスはMeta公式APIのみ。">
 <meta name="theme-color" content="#7c3aed">
 <meta name="robots" content="index, follow">
 <!-- canonical / og:url は公開先のURLに書き換えてください -->
@@ -13,14 +13,14 @@
 <!-- OGP / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="InstaManager - Instagram複数アカウント一元管理ツール">
-<meta property="og:description" content="複数のアカウントの投稿作成・予約・分析を一元管理。AI搭載・セルフホスト型のオープンソースSaaS。">
+<meta property="og:description" content="複数のアカウントの投稿ストック・予約・承認・履歴を一元管理。Rust単一バイナリ＋SQLiteのセルフホスト型ツール。">
 <meta property="og:image" content="assets/lp_fullpage.png">
 <meta property="og:url" content="https://blacktools-jp.github.io/insta-multi-account-manager/">
 <meta property="og:site_name" content="InstaManager">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="InstaManager - Instagram複数アカウント一元管理ツール">
-<meta name="twitter:description" content="複数のアカウントの投稿作成・予約・分析を一元管理。AI搭載・セルフホスト型のオープンソースSaaS。">
+<meta name="twitter:description" content="複数のアカウントの投稿ストック・予約・承認・履歴を一元管理。Rust単一バイナリ＋SQLiteのセルフホスト型ツール。">
 <meta name="twitter:image" content="assets/lp_fullpage.png">
 
 <!-- Favicon (inline SVG) -->
@@ -40,7 +40,7 @@
   "name": "InstaManager",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
-  "description": "複数のInstagramアカウントをAIで一元管理するオープンソースSaaSツール。AI投稿生成、予約投稿、分析ダッシュボードを搭載。",
+  "description": "複数のInstagramアカウントの投稿ストック・予約・承認・履歴を一元管理するセルフホスト型ツール。Rust単一バイナリ＋SQLiteで、外部サービスはMeta公式APIのみ。",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -84,21 +84,21 @@
   </div>
   <div class="hero-content">
     <div class="hero-badge">
-      <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
-      AI搭載 オープンソースSaaS
+      <i data-lucide="server" style="width:14px;height:14px;"></i>
+      セルフホスト型・単一バイナリ
     </div>
     <h1 class="hero-title">
       Instagram運用を<br>
-      <span class="gradient-text">AIで自動化</span>する
+      <span class="gradient-text">自分のサーバーで自動化</span>する
     </h1>
     <p class="hero-subtitle">
-      複数のアカウントの投稿作成・予約・分析を一元管理。<br>
-      セルフホスト型だから、データもコストも完全にあなたの手の中に。
+      複数のアカウントの投稿ストック・予約・承認・履歴を一元管理。<br>
+      Rust単一バイナリ＋SQLiteのセルフホスト型で、データは自分のサーバーに残ります。
     </p>
     <div class="hero-actions">
       <a href="#pricing" class="btn-primary-lg">
         <i data-lucide="rocket" style="width:20px;height:20px;"></i>
-        無料で始める
+        導入方法を見る
       </a>
       <a href="https://github.com/blacktools-jp/insta-multi-account-manager" target="_blank" rel="noopener noreferrer" class="btn-secondary-lg">
         <i data-lucide="github" style="width:20px;height:20px;"></i>
@@ -112,13 +112,13 @@
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat">
-        <span class="hero-stat-value">AI</span>
-        <span class="hero-stat-label">キャプション自動生成</span>
+        <span class="hero-stat-value">ストーリーズ</span>
+        <span class="hero-stat-label">投稿にも対応</span>
       </div>
       <div class="hero-stat-divider"></div>
       <div class="hero-stat">
-        <span class="hero-stat-value">24/7</span>
-        <span class="hero-stat-label">全自動投稿</span>
+        <span class="hero-stat-value">4種</span>
+        <span class="hero-stat-label">障害通知</span>
       </div>
     </div>
   </div>
@@ -134,23 +134,23 @@
     <div class="section-header">
       <span class="section-badge">Target Audience</span>
       <h2 class="section-title">こんな<span class="gradient-text">課題</span>を解決します</h2>
-      <p class="section-subtitle">InstaManagerは、Instagram運用における「属人化」「リソース不足」「管理の煩雑さ」を解消します。</p>
+      <p class="section-subtitle">InstaManagerは、複数アカウント運用における「状態が分からない」「失敗に気づけない」「アカウント数課金の積み上がり」を解消します。</p>
     </div>
     <div class="usecases-grid">
       <div class="usecase-card">
         <div class="usecase-icon"><i data-lucide="building-2" style="width:32px;height:32px;"></i></div>
-        <h3 class="usecase-title">SNS運用代行会社 / 代理店</h3>
-        <p class="usecase-desc">数十クライアントのアカウント切り替えの手間を削減。テナント分離と細かな権限管理により、クライアントを安全に招待しつつ、コンテンツ承認から自動投稿までを一元化できます。</p>
+        <h3 class="usecase-title">複数アカウントを1人で運用する人</h3>
+        <p class="usecase-desc">アカウントの接続状態・トークン期限・ストック・履歴を1画面で管理。承認フローを入れて、公開前の確認もできます。</p>
       </div>
       <div class="usecase-card">
         <div class="usecase-icon"><i data-lucide="store" style="width:32px;height:32px;"></i></div>
-        <h3 class="usecase-title">多店舗展開のブランド / フランチャイズ</h3>
-        <p class="usecase-desc">店舗ごとに独立したアカウントを持ちながら、本社で一括管理。AIによるトーン＆マナーの統一で、ブランドイメージを損なわずに全店舗の配信頻度を劇的に向上させます。</p>
+        <h3 class="usecase-title">素材生成を別システムで回している人</h3>
+        <p class="usecase-desc">外部ワーカーAPIで素材を流し込み、承認を通してから自動投稿できます。生成と配信の役割を分けた運用に向きます。</p>
       </div>
       <div class="usecase-card">
         <div class="usecase-icon"><i data-lucide="trending-up" style="width:32px;height:32px;"></i></div>
-        <h3 class="usecase-title">複数メディアを運営するインフルエンサー</h3>
-        <p class="usecase-desc">ジャンル特化型のニッチアカウントを複数同時に運用。分析ダッシュボードで全アカウントのエンゲージメントを横断比較し、成功パターンを他アカウントへ横展開できます。</p>
+        <h3 class="usecase-title">SaaSのアカウント数課金に縛られたくない人</h3>
+        <p class="usecase-desc">データは手元のSQLiteに持ちます。月々かかるのはサーバー代のみで、アカウント数による課金はありません。</p>
       </div>
     </div>
   </div>
@@ -162,68 +162,53 @@
     <div class="section-header">
       <span class="section-badge">Features</span>
       <h2 class="section-title">すべてが揃った<span class="gradient-text">統合管理ツール</span></h2>
-      <p class="section-subtitle">Instagram運用に必要なすべてを1つのダッシュボードに集約</p>
+      <p class="section-subtitle">投稿のストック・予約・承認・履歴を、1つの画面に集約</p>
     </div>
     <div class="features-grid">
       <div class="feature-card featured">
-        <div class="feature-icon purple"><i data-lucide="sparkles" style="width:24px;height:24px;"></i></div>
-        <h3>AI投稿生成 &amp; 自動リサーチ</h3>
-        <p>テーマを入力するだけで、AIがキャプション・ハッシュタグ・リール台本を自動生成。競合アカウントの動向やトレンドキーワードを分析し、エンゲージメントを最大化する複数パターンの原案を提示。用途に合わせた最適な投稿をワンクリックで選択・編集できます。</p>
-      </div>
-      <div class="feature-card">
         <div class="feature-icon blue"><i data-lucide="users" style="width:24px;height:24px;"></i></div>
         <h3>複数アカウント一元管理</h3>
-        <p>複数のInstagramビジネスアカウントを1つのダッシュボードで統合管理。各アカウントの接続状態、フォロワー数、エンゲージメント率(ER)をリアルタイムで監視。アカウントの切り替えなしに、全アカウントの運用状況を俯瞰できます。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon indigo"><i data-lucide="shield-check" style="width:24px;height:24px;"></i></div>
-        <h3>ロールベース権限管理 (RBAC)</h3>
-        <p>オーナー・管理者・メンバー・閲覧者の4段階の権限レベルによる厳密なアクセス制御。外部の運用代行パートナーやクライアントを安全に招待できる招待メールシステムを完備。操作権限を細かく制御し、セキュアなチームコラボレーションを実現します。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon green"><i data-lucide="calendar-clock" style="width:24px;height:24px;"></i></div>
-        <h3>予約投稿 / 高度な自動配信</h3>
-        <p>指定日時に投稿する「固定時間投稿」と、設定した時間枠内でランダムに配信する「ゆらぎ投稿」に対応。アカウントごとの独自スケジュール設定（例：月・水・金の19:00〜21:00）に基づき、承認済みストックから自動で投稿を消化します。</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon orange"><i data-lucide="bar-chart-3" style="width:24px;height:24px;"></i></div>
-        <h3>分析ダッシュボード</h3>
-        <p>フォロワー推移、リーチ、エンゲージメント率の推移をビジュアルグラフで可視化。反応が良かった投稿時間帯のヒートマップ分析や、管理アカウント同士のパフォーマンス比較機能を搭載し、データドリブンな運用改善を強力にバックアップします。</p>
+        <p>複数のInstagramアカウントを1つの画面で管理。各アカウントの接続状態、フォロワー数、トークンの残り期限を確認できます。期限が近い・切れたアカウントは通知でも知らせます。</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon pink"><i data-lucide="library" style="width:24px;height:24px;"></i></div>
-        <h3>メディアライブラリ</h3>
-        <p>画像や動画アセットのストック管理機能。フィード、リールといったプレイスメント別に投稿キューを構築・管理。ドラッグ＆ドロップで配信順序を自在に並び替え、視覚的なフィードプランニングを可能にします。</p>
+        <h3>ストックと承認フロー</h3>
+        <p>素材とキャプションを配置別にストックとして登録。承認フローをONにすると、画面・アップロード・外部APIのどの経路から入った素材も、人が承認するまで投稿されません。</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon cyan"><i data-lucide="user-cog" style="width:24px;height:24px;"></i></div>
-        <h3>アカウント別ペルソナ設定</h3>
-        <p>アカウントごとにブランドボイス、ターゲット層、トーン＆マナーを細かく定義。AIによる原稿生成時にこれらのペルソナ情報が自動的にプロンプトへ組み込まれるため、ブランドのトーンを外さない一貫性のあるコンテンツを量産できます。</p>
+        <div class="feature-icon green"><i data-lucide="calendar-clock" style="width:24px;height:24px;"></i></div>
+        <h3>予約投稿</h3>
+        <p>指定日時に出す「固定時刻」と、その日の投稿時刻を事前に抽選する「ゆらぎ」の2方式。内蔵スケジューラが実行し、固定時刻は15分のキャッチアップと枠の冪等性で二重投稿を防ぎます。</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon emerald"><i data-lucide="network" style="width:24px;height:24px;"></i></div>
-        <h3>マルチAIプロバイダ統合</h3>
-        <p>OpenAI (ChatGPT), Anthropic (Claude), Gemini に加え、最新の DeepSeek モデルにも標準対応。システム設定からAPIキーを登録するだけで、用途やコスト予算に応じて最適なAIモデルを瞬時に切り替えて利用できます。</p>
+        <div class="feature-icon red"><i data-lucide="bell-ring" style="width:24px;height:24px;"></i></div>
+        <h3>失敗が見える・通知が来る</h3>
+        <p>一時エラーは自動リトライ（最大3回）。投稿の最終失敗、トークン期限、ストック空、スケジューラ停止の4種をDiscord／Slack／Webhook／メールで通知します。応答が不明な場合は自動で再投稿せず、要確認として止めます。</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon violet"><i data-lucide="book-open" style="width:24px;height:24px;"></i></div>
-        <h3>テナント分離と暗号化</h3>
-        <p>クライアントやプロジェクトごとにデータ（テナント）を完全分離。Meta社のシステムユーザートークン等の機密情報は、テナント単位で暗号化してデータベースに保存。情報漏洩や別アカウントへの誤爆投稿リスクを根本から排除します。</p>
+        <div class="feature-icon orange"><i data-lucide="bar-chart-3" style="width:24px;height:24px;"></i></div>
+        <h3>Insights（基本指標）</h3>
+        <p>日次の指標と投稿別の指標を表示します。競合分析・相関分析・レポートの自動生成はありません。生の数値を見て、次に作るストックの配分を変えるための基本機能です。</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon amber"><i data-lucide="video" style="width:24px;height:24px;"></i></div>
-        <h3>動画エディター</h3>
-        <p>Remotionベースのプログラムによる動画テンプレートエンジンを内蔵。テキストや静止画アセットから、高品質で動きのあるリール動画を即座にレンダリングし、そのまま投稿キューに送ることができます。</p>
+        <div class="feature-icon indigo"><i data-lucide="shield-check" style="width:24px;height:24px;"></i></div>
+        <h3>単一運用者向けの設計</h3>
+        <p>ログインは管理者1人だけ。ユーザー登録の画面自体がありません。アクセストークンはAES-256-GCMで暗号化して保存し、外部ワーカー用APIキーはハッシュ化して保存します。</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon purple"><i data-lucide="at-sign" style="width:24px;height:24px;"></i></div>
-        <h3>Threads 投稿・連携 <span style="font-size:10px; background:#f3e8ff; color:#7c3aed; padding:2px 8px; border-radius:9999px; font-weight:700; margin-left:6px;">NEW</span></h3>
-        <p>Meta Threads API に標準対応。Instagram に影響を与えずにテキストや画像を Threads に即時投稿可能。AI生成文の500文字自動切り詰めやアカウントごとの資格情報管理に対応。</p>
+        <div class="feature-icon cyan"><i data-lucide="image" style="width:24px;height:24px;"></i></div>
+        <h3>ストーリーズ投稿</h3>
+        <p>フィード／リールに加えて、ストーリーズへの自動投稿に対応（画像・動画）。登録・形式の正規化・スケジュール・手動投稿・履歴の経路は他の配置と同じです。</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon red"><i data-lucide="terminal" style="width:24px;height:24px;"></i></div>
-        <h3>システムログ / Webhook API</h3>
-        <p>Cronジョブの実行ログ、エラーモニタリング機能を提供。また、外部ツールから投稿キューにコンテンツを流し込むための認証付きWebhook APIを備え、既存の社内システムやRPAとのシームレスな統合が可能です。</p>
+        <div class="feature-icon emerald"><i data-lucide="at-sign" style="width:24px;height:24px;"></i></div>
+        <h3>Threads予約投稿</h3>
+        <p>Threadsへのテキスト／画像の予約投稿に対応。専用キューと内蔵スケジューラで送信します。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon violet"><i data-lucide="terminal" style="width:24px;height:24px;"></i></div>
+        <h3>外部ワーカーAPIと運用の仕組み</h3>
+        <p>APIキー認証の外部ワーカーAPIで、他システムから下書き登録・メディアアップロード・ストック件数確認ができます。投稿済みファイルの自動削除、世代バックアップ、ヘルスチェックも備えます。</p>
       </div>
     </div>
   </div>
@@ -235,7 +220,7 @@
     <div class="section-header">
       <span class="section-badge">How It Works</span>
       <h2 class="section-title">運用自動化までの<span class="gradient-text">4ステップ</span></h2>
-      <p class="section-subtitle">導入から完全自動化まで、迷うことなくスムーズに設定できます</p>
+      <p class="section-subtitle">導入から自動投稿まで、4つのステップで設定できます</p>
     </div>
     <div class="workflow-grid">
       <div class="workflow-step">
@@ -245,18 +230,18 @@
       </div>
       <div class="workflow-step">
         <div class="workflow-number">2</div>
-        <h3 class="workflow-title">ペルソナ定義</h3>
-        <p class="workflow-desc">アカウントごとにターゲット層やブランドの語り口をシステムに学習させます。</p>
+        <h3 class="workflow-title">ストック登録</h3>
+        <p class="workflow-desc">配置別に、素材とキャプションをセットでストックとして登録します。</p>
       </div>
       <div class="workflow-step">
         <div class="workflow-number">3</div>
-        <h3 class="workflow-title">AIによる量産と承認</h3>
-        <p class="workflow-desc">テーマを入力してAIにコンテンツを複数生成させ、良いものをプレビューして承認します。</p>
+        <h3 class="workflow-title">承認</h3>
+        <p class="workflow-desc">承認フローがONのときは、人が承認するまで投稿は出ません（全ての登録経路で一律に効きます）。</p>
       </div>
       <div class="workflow-step">
         <div class="workflow-number">4</div>
-        <h3 class="workflow-title">自動配信と分析</h3>
-        <p class="workflow-desc">設定したスケジュール枠（ゆらぎ投稿など）に従って自動配信され、結果がグラフ化されます。</p>
+        <h3 class="workflow-title">自動配信と確認</h3>
+        <p class="workflow-desc">設定したルールに従って自動配信され、結果は履歴に残り、失敗は通知で見えます。</p>
       </div>
     </div>
   </div>
@@ -267,8 +252,8 @@
   <div class="section-inner">
     <div class="section-header">
       <span class="section-badge">All Menus</span>
-      <h2 class="section-title">豊富な<span class="gradient-text">管理メニュー</span></h2>
-      <p class="section-subtitle">プロフェッショナルな運用に必要なすべての機能が、サイドバーに集約されています</p>
+      <h2 class="section-title">主な<span class="gradient-text">管理メニュー</span></h2>
+      <p class="section-subtitle">運用に必要な機能を、サイドバーに集約しています</p>
     </div>
     <div class="menu-grid">
       <div class="menu-item">
@@ -282,129 +267,60 @@
         <div class="menu-item-icon"><i data-lucide="users" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
           <h3>アカウント管理</h3>
-          <p>接続中のInstagramアカウント一覧。フォロワー数、エラー状態の確認、認証を一括管理します。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="message-circle" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>DM 会話</h3>
-          <p>Instagramダイレクトメッセージ（DM）の送受信や、特定キーワードに対する自動応答・AIリプライを管理します。</p>
+          <p>接続中のInstagramアカウント一覧。接続状態、フォロワー数、トークンの残り期限を確認します。</p>
         </div>
       </div>
       <div class="menu-item">
         <div class="menu-item-icon"><i data-lucide="library" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
-          <h3>メディアライブラリ</h3>
-          <p>画像や動画素材をアップロード・管理。フォルダ分けやタグ付けでアセットを整理できます。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="image-plus" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>フィード投稿</h3>
-          <p>通常のフィード（写真・カルーセル・リール）投稿を作成・プレビューします。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="bar-chart-2" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>分析ダッシュボード</h3>
-          <p>フォロワー推移、リーチ、エンゲージメント（ER）をグラフやヒートマップで可視化します。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="target" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>競合ベンチマーク</h3>
-          <p>指定した競合アカウントのフォロワー推移やERを追跡し、自社の立ち位置を客観的に比較・分析します。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="git-merge" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>相関分析</h3>
-          <p>投稿時間やハッシュタグ、文字数などの変数とエンゲージメントとの相関関係を可視化し、バズる法則を導き出します。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="file-text" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>定期レポート</h3>
-          <p>週次や月次のパフォーマンスサマリーを自動生成。PDF形式でエクスポートし、報告業務を効率化します。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="sparkles" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>AI投稿生成</h3>
-          <p>テーマを入力するだけで、最適なキャプションやハッシュタグをマルチAIが自動生成します。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="history" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>AI利用履歴/コスト</h3>
-          <p>各AI APIのトークン消費量とコストを把握し、予算管理をサポートします。</p>
-        </div>
-      </div>
-      <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="help-circle" style="width:20px;height:20px;"></i></div>
-        <div class="menu-item-content">
-          <h3>AI生成ガイド</h3>
-          <p>より良いプロンプトを書くためのテンプレートや、AI活用のベストプラクティス集です。</p>
+          <h3>ストック</h3>
+          <p>配置別に素材とキャプションをセットで登録・管理します。承認フローの承認・却下もここで行います。</p>
         </div>
       </div>
       <div class="menu-item">
         <div class="menu-item-icon"><i data-lucide="calendar-clock" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
           <h3>予約投稿</h3>
-          <p>日時指定や「ゆらぎ投稿」機能を用いて、スケジュールされた投稿キューを管理します。</p>
+          <p>固定時刻と「ゆらぎ投稿」（その日の時刻を事前に抽選）のルールを管理します。</p>
         </div>
       </div>
       <div class="menu-item">
         <div class="menu-item-icon"><i data-lucide="clock-4" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
           <h3>投稿履歴</h3>
-          <p>過去の投稿結果（成功・失敗・エラー内容）の確認と、失敗した投稿の再実行を行います。</p>
+          <p>投稿の成功・失敗とエラー内容を確認します。</p>
         </div>
       </div>
       <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="user-cog" style="width:20px;height:20px;"></i></div>
+        <div class="menu-item-icon"><i data-lucide="bar-chart-2" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
-          <h3>ペルソナ設定</h3>
-          <p>アカウントごとのブランドトーン、ターゲット層、口調を定義し、AI生成の質を向上させます。</p>
+          <h3>Insights</h3>
+          <p>日次の指標と投稿別の指標を表示します（基本機能のみ）。</p>
         </div>
       </div>
       <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="book-open" style="width:20px;height:20px;"></i></div>
+        <div class="menu-item-icon"><i data-lucide="bell" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
-          <h3>ネタ帳</h3>
-          <p>日々の気づきや、将来投稿したいテーマ・アイデアをメモしておくストック領域です。</p>
+          <h3>通知設定</h3>
+          <p>投稿の最終失敗・トークン期限・ストック空・スケジューラ停止を、Discord／Slack／Webhook／メールへ通知します。</p>
         </div>
       </div>
       <div class="menu-item">
-        <div class="menu-item-icon"><i data-lucide="settings-2" style="width:20px;height:20px;"></i></div>
+        <div class="menu-item-icon"><i data-lucide="terminal" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
-          <h3>セットアップ</h3>
-          <p>初回導入時の環境構築、Webhook設定、初期データ登録などのウィザードです。</p>
+          <h3>外部ワーカーAPI</h3>
+          <p>APIキー認証で、他システムから下書き登録・メディアアップロード・ストック件数確認ができます。</p>
         </div>
       </div>
       <div class="menu-item">
         <div class="menu-item-icon"><i data-lucide="settings" style="width:20px;height:20px;"></i></div>
         <div class="menu-item-content">
           <h3>設定</h3>
-          <p>チームメンバーの招待・権限管理、AIキーの登録、システム全般の構成設定を行います。</p>
+          <p>システム全般の構成設定を行います。ログインは管理者1人で、ユーザー登録の画面はありません。</p>
         </div>
       </div>
     </div>
     
-    <div style="text-align: center; margin-top: 48px;">
-      <a href="feature-mockups.html" class="btn-primary-lg" target="_blank" rel="noopener noreferrer" style="display:inline-flex;">
-        <i data-lucide="monitor" style="width:20px;height:20px;"></i>
-        全19画面のUIモックアップ＆詳細解説を見る
-      </a>
-    </div>
   </div>
 </section>
 
@@ -430,35 +346,21 @@
           <img src="assets/screenshot_accounts.png" alt="アカウント管理" loading="lazy" decoding="async" />
         </div>
         <h3>2. アカウント接続・管理</h3>
-        <p>接続中のInstagramアカウントをカード形式で一覧表示。フォロワー数や自動配信ステータスの確認、Metaログインによる再認証や、個別ペルソナ設定画面へワンクリックでアクセスできます。</p>
-      </div>
-      <div class="screenshot-item">
-        <div class="screenshot-image-wrapper">
-          <img src="assets/screenshot_ai_generate.png" alt="AI投稿生成" loading="lazy" decoding="async" />
-        </div>
-        <h3>3. AIコンテンツ生成</h3>
-        <p>トピックと目的を指定するだけで、AIがブランドペルソナに沿ったテキストやハッシュタグを複数提案。OpenAIやDeepSeekなど、バックエンドのAIモデルは設定からシームレスに切り替え可能です。</p>
-      </div>
-      <div class="screenshot-item">
-        <div class="screenshot-image-wrapper">
-          <img src="assets/screenshot_members.png" alt="メンバー招待・権限管理" loading="lazy" decoding="async" />
-        </div>
-        <h3>4. チームと権限管理</h3>
-        <p>管理者がメールアドレスでチームメンバーを招待。Owner / Admin / Member / Viewer の4段階のロールベースアクセス制御（RBAC）により、権限を最小限に抑えながら安全に共同作業が行えます。</p>
+        <p>接続中のInstagramアカウントをカード形式で一覧表示。フォロワー数や接続状態、トークンの残り期限を確認できます。</p>
       </div>
       <div class="screenshot-item">
         <div class="screenshot-image-wrapper">
           <img src="assets/screenshot_analytics.png" alt="分析ダッシュボード" loading="lazy" decoding="async" />
         </div>
-        <h3>5. インサイト分析</h3>
-        <p>日々のフォロワー推移、リーチ、エンゲージメント率を時系列でグラフ化。最も反応の良い投稿時間帯をヒートマップで確認し、配信スケジュールをデータに基づいて最適化できます。</p>
+        <h3>3. インサイト分析</h3>
+        <p>日々のフォロワー推移や投稿別の指標を時系列で表示します。表示は基本指標に絞っています。</p>
       </div>
       <div class="screenshot-item">
         <div class="screenshot-image-wrapper">
           <img src="assets/screenshot_settings.png" alt="システム設定" loading="lazy" decoding="async" />
         </div>
-        <h3>6. システム＆AI設定</h3>
-        <p>マルチAIプロバイダ（DeepSeek, Gemini, OpenAI等）のAPIキー管理や、テナントごとのMeta APIトークン管理を一元化。設定は暗号化されて保存され、エンタープライズ要件を満たします。</p>
+        <h3>4. システム設定</h3>
+        <p>通知先（Discord／Slack／Webhook／メール）などのシステム設定を行います。アクセストークンは暗号化して保存されます。</p>
       </div>
     </div>
   </div>
@@ -470,38 +372,33 @@
     <div class="section-header">
       <span class="section-badge">Tech Stack</span>
       <h2 class="section-title">モダンな<span class="gradient-text">技術基盤</span></h2>
-      <p class="section-subtitle">信頼性の高いオープンソース技術で構築</p>
+      <p class="section-subtitle">外部サービスに依存しない、シンプルな構成で構築</p>
     </div>
     <div class="tech-grid">
       <div class="tech-item">
-        <div class="tech-icon">▲</div>
-        <h4>Next.js</h4>
-        <p>React Server Components</p>
+        <div class="tech-icon">🦀</div>
+        <h4>Rust</h4>
+        <p>単一バイナリ</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon" style="color:#3ECF8E;">⚡</div>
-        <h4>Supabase</h4>
-        <p>PostgreSQL + Auth</p>
+        <h4>SQLite</h4>
+        <p>WALモード</p>
       </div>
       <div class="tech-item">
         <div class="tech-icon" style="color:#E1306C;">📸</div>
-        <h4>Instagram Graph API</h4>
+        <h4>Instagram Graph API v22.0</h4>
         <p>公式API連携</p>
       </div>
       <div class="tech-item">
-        <div class="tech-icon" style="color:#a855f7;">🤖</div>
-        <h4>Anthropic / OpenAI / Gemini</h4>
-        <p>マルチAI対応</p>
+        <div class="tech-icon" style="color:#a855f7;">⏰</div>
+        <h4>内蔵スケジューラ</h4>
+        <p>外部cron不要</p>
       </div>
       <div class="tech-item">
-        <div class="tech-icon" style="color:#06b6d4;">🎬</div>
-        <h4>Remotion</h4>
-        <p>動画テンプレートエンジン</p>
-      </div>
-      <div class="tech-item">
-        <div class="tech-icon" style="color:#3b82f6;">🔄</div>
-        <h4>PM2 + Cron</h4>
-        <p>自動投稿プロセス管理</p>
+        <div class="tech-icon" style="color:#06b6d4;">🛠️</div>
+        <h4>systemd</h4>
+        <p>常駐運用</p>
       </div>
     </div>
   </div>
@@ -533,78 +430,28 @@
             <td>10〜30</td>
             <td>プラン依存（要追加課金）</td>
             <td>運用者の限界次第</td>
-            <td class="compare-self">テナント分割で実質無制限</td>
+            <td class="compare-self">システム側の制限・垢数課金なし（天井はサーバー性能とMeta側の制限）</td>
           </tr>
           <tr>
             <td>予約投稿の対応形式</td>
             <td><span class="ok">◯</span> フィード中心</td>
             <td><span class="ok">◯</span> 主要形式</td>
             <td><span class="ng">×</span> 手動投稿</td>
-            <td class="compare-self"><span class="ok">◎ フィード / リール / カルーセル</span></td>
+            <td class="compare-self"><span class="ok">◎ フィード / リール / ストーリーズ</span></td>
           </tr>
           <tr>
             <td>「ゆらぎ投稿」（自動配信の自然化）</td>
             <td><span class="ng">×</span></td>
             <td><span class="ng">×</span></td>
             <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ ランダム時刻・確率投稿に対応</span></td>
+            <td class="compare-self"><span class="ok">◎ 日次で時刻を事前抽選</span></td>
           </tr>
           <tr>
-            <td>ファーストコメント予約（ハッシュタグ退避）</td>
-            <td><span class="partial">△ 一部対応</span></td>
-            <td><span class="ok">◯</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ 標準搭載</span></td>
-          </tr>
-          <tr>
-            <td>投稿失敗の検知・一括リトライ</td>
+            <td>投稿失敗の検知・リトライ</td>
             <td><span class="partial">△ 通知のみが中心</span></td>
             <td><span class="partial">△</span></td>
             <td><span class="ng">×</span> 目視確認</td>
-            <td class="compare-self"><span class="ok">◎ エラー詳細表示＋一括で戻す/削除</span></td>
-          </tr>
-          <tr class="compare-group"><td colspan="5">🤖 AI機能</td></tr>
-          <tr>
-            <td>AIによる投稿生成（キャプション・ハッシュタグ）</td>
-            <td><span class="partial">△ 一部対応</span></td>
-            <td><span class="partial">△ 別途課金</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ マルチAI標準対応</span></td>
-          </tr>
-          <tr>
-            <td>AIプロバイダの選択自由</td>
-            <td><span class="ng">× 提供元固定</span></td>
-            <td><span class="ng">× 提供元固定</span></td>
-            <td>—</td>
-            <td class="compare-self"><span class="ok">◎ 複数プロバイダを自分のキーで切替</span></td>
-          </tr>
-          <tr>
-            <td>アカウント別ペルソナ／ブランドボイス</td>
-            <td><span class="ng">×</span></td>
-            <td><span class="ng">×</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎</span></td>
-          </tr>
-          <tr>
-            <td>DM自動返信（AI応答）</td>
-            <td><span class="partial">△ 別製品・別売が中心</span></td>
-            <td><span class="partial">△ 上位プラン</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ ペルソナ連動で標準搭載</span></td>
-          </tr>
-          <tr>
-            <td>コメント→DM自動送出（プライベートリプライ）</td>
-            <td><span class="partial">△ 一部対応</span></td>
-            <td><span class="partial">△ 一部対応</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ 標準搭載</span></td>
-          </tr>
-          <tr>
-            <td>AI利用コストの可視化</td>
-            <td>—</td>
-            <td><span class="ng">×</span></td>
-            <td>—</td>
-            <td class="compare-self"><span class="ok">◎ プロバイダ別の履歴・コストを表示</span></td>
+            <td class="compare-self"><span class="ok">◎ エラー詳細表示＋一時エラーは自動リトライ最大3回</span></td>
           </tr>
           <tr class="compare-group"><td colspan="5">📊 分析・レポート</td></tr>
           <tr>
@@ -612,21 +459,7 @@
             <td><span class="ok">◯</span></td>
             <td><span class="ok">◯</span></td>
             <td><span class="partial">△ 手作業で転記</span></td>
-            <td class="compare-self"><span class="ok">◎ 時間帯ヒートマップ・相関分析まで対応</span></td>
-          </tr>
-          <tr>
-            <td>競合アカウントのベンチマーク</td>
-            <td><span class="partial">△ 上位プラン</span></td>
-            <td><span class="partial">△ 上位プラン</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ 標準搭載</span></td>
-          </tr>
-          <tr>
-            <td>定期レポートの自動生成</td>
-            <td><span class="partial">△ 上位プラン</span></td>
-            <td><span class="ok">◯</span></td>
-            <td><span class="ng">×</span> 毎回手作り</td>
-            <td class="compare-self"><span class="ok">◎ 週次・月次を自動生成</span></td>
+            <td class="compare-self"><span class="ok">◯ フォロワー推移・投稿別指標（基本機能）</span></td>
           </tr>
           <tr class="compare-group"><td colspan="5">👥 チーム・ガバナンス</td></tr>
           <tr>
@@ -634,21 +467,14 @@
             <td><span class="partial">△ 上位プラン</span></td>
             <td><span class="partial">△ 上位プラン</span></td>
             <td><span class="partial">△ 運用ルール頼み</span></td>
-            <td class="compare-self"><span class="ok">◎ 承認・却下（理由付き）・一括承認</span></td>
+            <td class="compare-self"><span class="ok">◎ 承認・却下（全経路で有効）</span></td>
           </tr>
           <tr>
-            <td>ロール権限管理</td>
-            <td><span class="partial">△</span></td>
-            <td><span class="ok">◯</span></td>
-            <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ owner / admin / member / viewer</span></td>
-          </tr>
-          <tr>
-            <td>マルチテナント（部署・クライアント別の分離）</td>
-            <td><span class="ng">×</span></td>
-            <td><span class="partial">△ 上位プラン</span></td>
+            <td>運用体制（権限管理・テナント分離）</td>
             <td>—</td>
-            <td class="compare-self"><span class="ok">◎ テナント単位でデータを完全分離</span></td>
+            <td>—</td>
+            <td>—</td>
+            <td class="compare-self">単一運用者向け（権限分離・テナント分離なし）</td>
           </tr>
           <tr class="compare-group"><td colspan="5">💰 コスト・所有権</td></tr>
           <tr>
@@ -656,14 +482,14 @@
             <td>1〜10万円台</td>
             <td>$50〜$500+</td>
             <td>0円（人件費は別）</td>
-            <td class="compare-self"><span class="ok">◎ 0円（OSS・セルフホスト）</span>※</td>
+            <td class="compare-self"><span class="ok">◎ サーバー代のみ（2GB級VPSで月770〜1,980円が目安）</span>※</td>
           </tr>
           <tr>
             <td>セルフホスト（自社サーバー設置）</td>
             <td><span class="ng">×</span></td>
             <td><span class="ng">×</span></td>
             <td>—</td>
-            <td class="compare-self"><span class="ok">◎ オープンソース</span></td>
+            <td class="compare-self"><span class="ok">◎ セルフホスト型（単一バイナリ）</span></td>
           </tr>
           <tr>
             <td>データ保有・主権</td>
@@ -677,14 +503,14 @@
             <td><span class="ng">×</span></td>
             <td><span class="partial">△ API連携の範囲内</span></td>
             <td><span class="ok">◯ 関数・スクリプト</span></td>
-            <td class="compare-self"><span class="ok">◎ ソースコードごと改変自由（MIT）</span></td>
+            <td class="compare-self">ソースコードは公開。ライセンスは未設定（閲覧と自分の環境での利用が前提）</td>
           </tr>
           <tr>
             <td>Webhook API（外部連携）</td>
             <td><span class="partial">△ 上位プランのみ</span></td>
             <td><span class="ok">◯</span></td>
             <td><span class="ng">×</span></td>
-            <td class="compare-self"><span class="ok">◎ 標準搭載</span></td>
+            <td class="compare-self"><span class="ok">◎ 外部ワーカーAPIを標準搭載</span></td>
           </tr>
           <tr>
             <td>日本語UI / 日本語ドキュメント</td>
@@ -698,7 +524,7 @@
     </div>
     <p class="compare-note">
       ※ 本比較は「ツール分類ごとの一般的な傾向」をまとめた目安であり、特定の製品・サービスを指すものではありません。各分類内でも製品・プランにより対応状況は異なります。<br>
-      ※ InstaManager 本体は無料（MITライセンス）ですが、サーバー費用・AI各社のAPI利用料は別途発生します。
+      ※ InstaManager の利用に月額料金はかかりませんが、稼働させるサーバー費用（2GB級VPSで月770〜1,980円が目安、2026年12月11日確認）は別途発生します。ソースコードは公開していますが、ライセンスは未設定です。
     </p>
   </div>
 </section>
@@ -707,21 +533,21 @@
 <section id="pricing" class="section pricing-section">
   <div class="section-inner">
     <div class="section-header">
-      <span class="section-badge">Open Source</span>
-      <h2 class="section-title">GitHubで公開中の<span class="gradient-text">オープンソースソフトウェア</span></h2>
-      <p class="section-subtitle">MITライセンスで公開。誰でも無料でソースコードを取得し、自分のサーバーにセルフホストして利用できます。</p>
+      <span class="section-badge">Get Started</span>
+      <h2 class="section-title">GitHubで<span class="gradient-text">ソースコードを公開中</span></h2>
+      <p class="section-subtitle">ソースコードをGitHubで公開しています。自分のサーバーにセルフホストして利用できます（ライセンスは未設定です）。</p>
     </div>
     <div class="pricing-grid">
       <div class="pricing-card pricing-card-featured">
-        <div class="pricing-popular">MIT License</div>
+        <div class="pricing-popular">ライセンス未設定</div>
         <div class="pricing-label">Source Code</div>
         <h3>GitHubリポジトリ</h3>
-        <p class="pricing-desc">ソースコード一式をGitHubで公開。誰でも自由にクローン・改変・再配布できます（MITライセンス）。</p>
+        <p class="pricing-desc">ソースコード一式をGitHubで公開。閲覧と自分の環境での利用を前提に公開しているもので、再配布や商用組み込みをしてよいという許諾ではありません。</p>
         <ul class="pricing-features">
-          <li><i data-lucide="check" style="width:16px;height:16px;color:#a855f7;"></i> MITライセンスで無償公開</li>
+          <li><i data-lucide="check" style="width:16px;height:16px;color:#a855f7;"></i> Rust単一バイナリ＋SQLiteで構成</li>
           <li><i data-lucide="check" style="width:16px;height:16px;color:#a855f7;"></i> 自社サーバーへのセルフホスト可</li>
           <li><i data-lucide="check" style="width:16px;height:16px;color:#a855f7;"></i> データ・トークンは自分の環境で完全保有</li>
-          <li><i data-lucide="check" style="width:16px;height:16px;color:#a855f7;"></i> 自由なカスタマイズ・改変が可能</li>
+          <li><i data-lucide="check" style="width:16px;height:16px;color:#a855f7;"></i> 外部サービスはMeta公式APIのみ</li>
         </ul>
         <a href="https://github.com/blacktools-jp/insta-multi-account-manager" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;background:linear-gradient(135deg,#a855f7,#ec4899);">
           <i data-lucide="github" style="width:16px;height:16px;"></i>
@@ -731,11 +557,11 @@
       <div class="pricing-card">
         <div class="pricing-label">Docs</div>
         <h3>セットアップガイド</h3>
-        <p class="pricing-desc">環境変数の設定からInstagram連携、AIキーの登録まで、導入手順をドキュメントにまとめています。</p>
+        <p class="pricing-desc">環境ファイルの設定からInstagram連携、systemdでの常駐、リバースプロキシとHTTPSまで、導入手順をドキュメントにまとめています。</p>
         <ul class="pricing-features">
-          <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> 必要な環境変数・APIキーの一覧</li>
+          <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> 環境ファイルと設定項目の一覧</li>
           <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> Instagram Graph API連携手順</li>
-          <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> デプロイ・cron設定の解説</li>
+          <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> デプロイ・配置の解説</li>
           <li><i data-lucide="check" style="width:16px;height:16px;color:#10b981;"></i> よくあるトラブルの対処法</li>
         </ul>
         <a href="https://github.com/blacktools-jp/insta-multi-account-manager#readme" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;">
@@ -762,17 +588,17 @@
         </summary>
         <div class="faq-a">
           <span class="faq-a-icon">A.</span>
-          <span>アーキテクチャ上は制限がありません。複数テナント（プロジェクト）を作成することで、実質無制限に管理可能です。</span>
+          <span>システム側にアカウント数の制限や、アカウント数による課金はありません。実際に管理できる数の天井は、サーバーの性能とMeta側の制限で決まります。</span>
         </div>
       </details>
       <details class="faq-item">
         <summary class="faq-q">
           <span class="faq-q-icon">Q.</span>
-          <span>AIの利用料金は別途かかりますか？</span>
+          <span>AIツールの利用料金は別途かかりますか？</span>
         </summary>
         <div class="faq-a">
           <span class="faq-a-icon">A.</span>
-          <span>本ツール自体は無料（MITライセンス）です。ご自身のOpenAIやAnthropic、Gemini等のAPIキーを設定していただく形になるため、各AIプロバイダの従量課金分（原価）のみご負担となります。</span>
+          <span>InstaManager本体に、AIによる生成機能はありません。文章や素材を外部のAIツールで作る場合は、そのツールの利用料が別途かかります（使わなければかかりません）。</span>
         </div>
       </details>
       <details class="faq-item">
@@ -792,7 +618,7 @@
         </summary>
         <div class="faq-a">
           <span class="faq-a-icon">A.</span>
-          <span>たとえば「19:00〜21:00の間」と設定すると、システムがその時間枠内でランダムな時刻（19:14や20:42など）に投稿を実行する機能です。機械的なスパム判定を回避し、より自然な運用を実現します。</span>
+          <span>稼働時間帯と1日の本数・最小間隔を設定すると、その日の投稿時刻を事前に抽選して保存する機能です。「次回は何時に出るか」が画面で見える形で、毎日きっかり同じ分に出る不自然さを避けつつ、本数を守るための実装です。</span>
         </div>
       </details>
       <details class="faq-item">
@@ -802,7 +628,7 @@
         </summary>
         <div class="faq-a">
           <span class="faq-a-icon">A.</span>
-          <span>はい。Webhook API経由で外部ツールから投稿キューにコンテンツを流し込めるため、既存ワークフローを段階的に移行できます。CSV/JSONによる過去投稿のインポートも対応しています。</span>
+          <span>はい。外部ワーカーAPI経由で外部ツールから投稿キューにコンテンツを流し込めるため、既存ワークフローを段階的に移行できます。</span>
         </div>
       </details>
       <details class="faq-item">
@@ -812,7 +638,7 @@
         </summary>
         <div class="faq-a">
           <span class="faq-a-icon">A.</span>
-          <span>オープンソースプロジェクトのため、GitHub Issues でのバグ報告・技術質問を受け付けています。ドキュメントも公開していますので、まずはセットアップガイドをご確認ください。</span>
+          <span>GitHub Issuesは有効化していないため、個別のサポートは行っていません。セットアップガイドとマニュアルを公開していますので、そちらをご確認ください。</span>
         </div>
       </details>
     </div>
@@ -824,10 +650,10 @@
   <div class="bottom-cta-bg"></div>
   <div class="bottom-cta-content">
     <h2 class="bottom-cta-title">さあ、Instagram運用の限界を超えましょう。</h2>
-    <p class="bottom-cta-desc">オープンソースだからこその自由度と、エンタープライズ品質の管理機能をあなたに。</p>
+    <p class="bottom-cta-desc">単一バイナリとSQLiteで動く、セルフホスト型の自動投稿管理ツールです。</p>
     <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
       <a href="#pricing" class="btn-primary-lg" style="background: white; color: #0f172a; box-shadow: 0 4px 15px rgba(255,255,255,0.2);">
-        無料で使い始める
+        導入方法を見る
       </a>
       <a href="https://github.com/blacktools-jp/insta-multi-account-manager" target="_blank" rel="noopener noreferrer" class="btn-secondary-lg" style="background: transparent; border-color: rgba(255,255,255,0.3); color: white;">
         <i data-lucide="github" style="width:20px;height:20px;"></i>
@@ -844,7 +670,7 @@
       <div class="nav-logo-icon"><i data-lucide="camera" style="width:20px;height:20px;"></i></div>
       <span class="nav-logo-text">InstaManager</span>
     </div>
-    <p class="footer-copy">© 2026 InstaManager. オープンソースプロジェクト。</p>
+    <p class="footer-copy">© 2026 InstaManager. セルフホスト型ツール。</p>
     <div class="footer-links">
       <a href="https://github.com/blacktools-jp/insta-multi-account-manager/blob/main/docs/manuals/user/usage.md" target="_blank" rel="noopener noreferrer">マニュアル（利用者向け）</a>
       <a href="https://github.com/blacktools-jp/insta-multi-account-manager/blob/main/docs/manuals/developer/setup.md" target="_blank" rel="noopener noreferrer">マニュアル（開発者向け）</a>
